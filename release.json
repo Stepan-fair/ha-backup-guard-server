@@ -1,0 +1,9 @@
+{
+  "role": "server",
+  "app_folder": "backup_server",
+  "version": "0.3.0-rc.1",
+  "source_commit": "e71c19df89f62568a490614fa270a4fbd4057e76",
+  "source_repository": "https://github.com/Stepan-fair/ha-backup-guard",
+  "source_release": "https://github.com/Stepan-fair/ha-backup-guard/releases/tag/v0.3.0-rc.1",
+  "image_manifest": "sha256:fa85c27fd44eff36a5ae34b2053489a44054e56d3015580a8203bfea5246f52b"
+}
