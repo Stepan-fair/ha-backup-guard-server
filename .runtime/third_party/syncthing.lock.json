@@ -1,0 +1,21 @@
+{
+  "project": "Syncthing",
+  "version": "2.1.7",
+  "license": "MPL-2.0",
+  "source_commit": "d6d0181f7d466381c4b39ec8fd944c364f939b32",
+  "source_url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-source-v2.1.7.tar.gz",
+  "source_sha256": "5b84abd0e8b187f618fb2c38c37fa37ce0b377a275d3e0b981bad94176a24afa",
+  "source_bytes": 43763455,
+  "source_modified": true,
+  "toolchain": "go1.27.4",
+  "toolchain_image": "golang@sha256:ea30e25680a5470bac02b08bb0e0a735fb75bd0ab7d431b9b95ee0abef362586",
+  "build_command": "go run /build/guard/apply.go /build/syncthing && go test ./lib/protocol -run TestBackupGuard -count=1 && go run build.go -no-upgrade -version v2.1.7-bg.1 build",
+  "dependencies": "vendored in the fixed source archive; compilation has no network access",
+  "source_date_epoch": 1792526078,
+  "upstream_binary_signature_verified": true,
+  "upstream_signing_key_sha256": "f9adfbf7eec9163ffb2a37a0883c0f969fbb24f397bfa1cab24263ca35d381cf",
+  "notice": "Independent packaging; not an official Syncthing application. The upstream signature authenticates its upstream binary, not this separately built executable.",
+  "modifications": "third_party/engine_guard: fixed names, bounded payload/control index metadata, 2 MiB wire/decompression limit; standard BEP TLS and framing retained",
+  "runtime_version": "v2.1.7-bg.1",
+  "upstream_reference_linux_amd64_sha256": "2d3f25030209f81d448fa9e8a1362ba0cdb54f3c226752ac848c8a45693e2370"
+}

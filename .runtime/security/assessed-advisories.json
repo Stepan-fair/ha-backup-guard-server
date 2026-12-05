@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-05",
+  "expires": "2026-12-19",
+  "engine_sha256": "494825bd5d5c918867d678a6851f78d82ae7c61a885b4301427152d58d7e7ac3",
+  "source_commit": "d6d0181f7d466381c4b39ec8fd944c364f939b32",
+  "evidence": "Syncthing v2.1.7-bg.1, Go 1.27.4, linux/amd64, published fixed-slot patch. Fresh govulncheck v1.10.0 binary JSON run on 2026-12-05 exited 0. GO-2026-5932, GO-2026-6860 and GO-2026-6866 are module-only: no package or function appears in any finding trace. HTML/OpenPGP affected packages are not linked. Exception applies only to the exact ELF hash; any rebuilt hash requires rechecking.",
+  "findings": [
+    {
+      "id": "GO-2026-5932",
+      "package": "golang.org/x/crypto",
+      "version": "v0.57.0",
+      "reason": "Affected openpgp package is not compiled into this executable",
+      "source": "https://pkg.go.dev/vuln/GO-2026-5932"
+    },
+    {
+      "id": "CVE-2026-78661",
+      "package": "golang.org/x/net",
+      "version": "v0.60.0",
+      "reason": "Affected html package is not compiled into this executable",
+      "source": "https://pkg.go.dev/vuln/GO-2026-6860"
+    },
+    {
+      "id": "CVE-2026-97045",
+      "package": "golang.org/x/net",
+      "version": "v0.60.0",
+      "reason": "Affected html package is not compiled into this executable",
+      "source": "https://pkg.go.dev/vuln/GO-2026-6866"
+    }
+  ]
+}

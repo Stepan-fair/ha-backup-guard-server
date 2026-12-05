@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 fingerprint of upstream's public release-signing key, not a credential"
+condition = "AND"
+regexTarget = "secret"
+paths = ['''(^|/)third_party/syncthing\.lock\.json$''']
+regexes = ['''^f9adfbf7eec9163ffb2a37a0883c0f969fbb24f397bfa1cab24263ca35d381cf$''']

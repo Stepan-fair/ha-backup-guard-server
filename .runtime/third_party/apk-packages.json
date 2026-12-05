@@ -1,0 +1,261 @@
+[
+  {
+    "P": ".python-rundeps",
+    "V": "20261105.192804",
+    "o": null,
+    "L": "",
+    "c": null
+  },
+  {
+    "P": "alpine-baselayout",
+    "V": "3.7.2-r1",
+    "o": "alpine-baselayout",
+    "L": "GPL-2.0-only",
+    "c": "60a7585bbab2fa0f762504eb617dbca90216e31f"
+  },
+  {
+    "P": "alpine-baselayout-data",
+    "V": "3.7.2-r1",
+    "o": "alpine-baselayout",
+    "L": "GPL-2.0-only",
+    "c": "60a7585bbab2fa0f762504eb617dbca90216e31f"
+  },
+  {
+    "P": "alpine-keys",
+    "V": "2.6-r0",
+    "o": "alpine-keys",
+    "L": "MIT",
+    "c": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
+  },
+  {
+    "P": "alpine-release",
+    "V": "3.24.4-r0",
+    "o": "alpine-base",
+    "L": "MIT",
+    "c": "105b835acd9971b9770fb61f5a1ddcc133c180dc"
+  },
+  {
+    "P": "apk-tools",
+    "V": "3.0.9-r0",
+    "o": "apk-tools",
+    "L": "GPL-2.0-only",
+    "c": "13685e8f2cf1c103cbba2fb9efcfcf19f4918df0"
+  },
+  {
+    "P": "busybox",
+    "V": "1.37.0-r32",
+    "o": "busybox",
+    "L": "GPL-2.0-only",
+    "c": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c"
+  },
+  {
+    "P": "busybox-binsh",
+    "V": "1.37.0-r32",
+    "o": "busybox",
+    "L": "GPL-2.0-only",
+    "c": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c"
+  },
+  {
+    "P": "ca-certificates",
+    "V": "20261020-r0",
+    "o": "ca-certificates",
+    "L": "MPL-2.0 AND MIT",
+    "c": "e78f5987166c6ffbe23f6472e2e8f040298fe2da"
+  },
+  {
+    "P": "ca-certificates-bundle",
+    "V": "20261020-r0",
+    "o": "ca-certificates",
+    "L": "MPL-2.0 AND MIT",
+    "c": "e78f5987166c6ffbe23f6472e2e8f040298fe2da"
+  },
+  {
+    "P": "gdbm",
+    "V": "1.26-r0",
+    "o": "gdbm",
+    "L": "GPL-3.0-or-later",
+    "c": "1ea03990396db618edfcc8a9a0bc6b72662bac8f"
+  },
+  {
+    "P": "iproute2-minimal",
+    "V": "7.0.0-r0",
+    "o": "iproute2",
+    "L": "GPL-2.0-or-later",
+    "c": "3ee752ad0c8445c8105177cd5cebdd730789bcd8"
+  },
+  {
+    "P": "iptables",
+    "V": "1.8.13-r0",
+    "o": "iptables",
+    "L": "GPL-2.0-or-later",
+    "c": "8848fb97f5ec1aa887b836cf412d88eaabe312b6"
+  },
+  {
+    "P": "libapk",
+    "V": "3.0.9-r0",
+    "o": "apk-tools",
+    "L": "GPL-2.0-only",
+    "c": "13685e8f2cf1c103cbba2fb9efcfcf19f4918df0"
+  },
+  {
+    "P": "libbz2",
+    "V": "1.0.8-r6",
+    "o": "bzip2",
+    "L": "bzip2-1.0.6",
+    "c": "33283848034c9885d984c8e8697c645c57324938"
+  },
+  {
+    "P": "libcap2",
+    "V": "2.78-r0",
+    "o": "libcap",
+    "L": "BSD-3-Clause OR GPL-2.0-only",
+    "c": "0c35848136c4c16a1b1672cb812efa88fffef1c2"
+  },
+  {
+    "P": "libcrypto3",
+    "V": "3.5.10-r0",
+    "o": "openssl",
+    "L": "Apache-2.0",
+    "c": "cfb6d6707229d0229667025f983ba271d3c02bec"
+  },
+  {
+    "P": "libelf",
+    "V": "0.195-r0",
+    "o": "elfutils",
+    "L": "GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )",
+    "c": "8f13294206888f3dd44ed74a8eb3dd9934499e81"
+  },
+  {
+    "P": "libffi",
+    "V": "3.5.2-r1",
+    "o": "libffi",
+    "L": "MIT",
+    "c": "2c2a7bb4a8b16066834e90402567b2c19403a790"
+  },
+  {
+    "P": "libmnl",
+    "V": "1.0.5-r2",
+    "o": "libmnl",
+    "L": "LGPL-2.1-or-later",
+    "c": "fc95c59998285564fbcb0bfb2443898c62e10171"
+  },
+  {
+    "P": "libncursesw",
+    "V": "6.6_p20260516-r0",
+    "o": "ncurses",
+    "L": "X11",
+    "c": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+  },
+  {
+    "P": "libnftnl",
+    "V": "1.3.1-r0",
+    "o": "libnftnl",
+    "L": "GPL-2.0-or-later",
+    "c": "80fae26950fd406b1645cfa15aa6eba0b850ecef"
+  },
+  {
+    "P": "libpanelw",
+    "V": "6.6_p20260516-r0",
+    "o": "ncurses",
+    "L": "X11",
+    "c": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+  },
+  {
+    "P": "libssl3",
+    "V": "3.5.10-r0",
+    "o": "openssl",
+    "L": "Apache-2.0",
+    "c": "cfb6d6707229d0229667025f983ba271d3c02bec"
+  },
+  {
+    "P": "libuuid",
+    "V": "2.42.3-r1",
+    "o": "util-linux",
+    "L": "BSD-3-Clause",
+    "c": "d98c55af59055e6ca60fbe36e171546918709965"
+  },
+  {
+    "P": "libxtables",
+    "V": "1.8.13-r0",
+    "o": "iptables",
+    "L": "GPL-2.0-or-later",
+    "c": "8848fb97f5ec1aa887b836cf412d88eaabe312b6"
+  },
+  {
+    "P": "musl",
+    "V": "1.2.6-r3",
+    "o": "musl",
+    "L": "MIT",
+    "c": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e"
+  },
+  {
+    "P": "musl-utils",
+    "V": "1.2.6-r3",
+    "o": "musl",
+    "L": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+    "c": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e"
+  },
+  {
+    "P": "ncurses-terminfo-base",
+    "V": "6.6_p20260516-r0",
+    "o": "ncurses",
+    "L": "X11",
+    "c": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+  },
+  {
+    "P": "readline",
+    "V": "8.3.3-r1",
+    "o": "readline",
+    "L": "GPL-3.0-or-later",
+    "c": "a854c03acdac188901fb012f7acbee70a36e8041"
+  },
+  {
+    "P": "scanelf",
+    "V": "1.3.9-r1",
+    "o": "pax-utils",
+    "L": "GPL-2.0-only",
+    "c": "c61801eeacb3ffcd9c2025b09e402153bb93fb39"
+  },
+  {
+    "P": "sqlite-libs",
+    "V": "3.53.4-r0",
+    "o": "sqlite",
+    "L": "blessing",
+    "c": "a9c3ba8b9129ec0f294d0a9bf538c2f1632bb016"
+  },
+  {
+    "P": "tzdata",
+    "V": "2026f-r0",
+    "o": "tzdata",
+    "L": "Public-Domain",
+    "c": "63faba7f731ad47f4cd60d3ff34ff1aadd49c091"
+  },
+  {
+    "P": "wireguard-tools-wg",
+    "V": "1.0.20260223-r0",
+    "o": "wireguard-tools",
+    "L": "GPL-2.0-only",
+    "c": "555c1f4b3dc44865eb35168a590e69f0c7a33e76"
+  },
+  {
+    "P": "xz-libs",
+    "V": "5.8.4-r0",
+    "o": "xz",
+    "L": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+    "c": "0c088d609f9fe69eedd6b4c7f4b99cdad847c20a"
+  },
+  {
+    "P": "zlib",
+    "V": "1.4-r0",
+    "o": "zlib",
+    "L": "Zlib",
+    "c": "bdf501c870a92a05c097857401f69c48c4810384"
+  },
+  {
+    "P": "zstd-libs",
+    "V": "1.6.0-r1",
+    "o": "zstd",
+    "L": "BSD-3-Clause OR GPL-2.0-or-later",
+    "c": "8875de0237da8c118a74218f07ab60adf722e419"
+  }
+]

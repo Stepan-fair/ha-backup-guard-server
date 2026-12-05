@@ -1,0 +1,1418 @@
+{
+  "version": 1,
+  "description": "Corresponding sources and exact Alpine recipes for GPL/LGPL components; never execute downloaded recipes.",
+  "files": [
+    {
+      "path": "alpine-base/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/105b835acd9971b9770fb61f5a1ddcc133c180dc/main/alpine-base/APKBUILD",
+      "sha256": "dd9dbeb82fe510aadd75305f9999dc7c0fc81c4b4476db0bbb73da3e167b3b05",
+      "bytes": 1507
+    },
+    {
+      "path": "alpine-baselayout/20locale.sh",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/20locale.sh",
+      "sha256": "284a6ef56ab97a13a777c6b01ae14f2cc3d2b7a29c19e750e622e70cc3c73186",
+      "bytes": 97
+    },
+    {
+      "path": "alpine-baselayout/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/APKBUILD",
+      "sha256": "aef255516b71e39109860b92eb027a0986d90197427fb93ec91ebcd04bf59763",
+      "bytes": 8670
+    },
+    {
+      "path": "alpine-baselayout/aliases.conf",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/aliases.conf",
+      "sha256": "3ebaba946f213670170c7d69949f690a3854553bd0b1560f1d980cba4c83a942",
+      "bytes": 1545
+    },
+    {
+      "path": "alpine-baselayout/alpine-baselayout.post-install",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/alpine-baselayout.post-install",
+      "sha256": "dd30b63bfbe4f7d8085f57840e15b84015b3518d6f282a3e0924f73a61000016",
+      "bytes": 453
+    },
+    {
+      "path": "alpine-baselayout/alpine-baselayout.post-upgrade",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/alpine-baselayout.post-upgrade",
+      "sha256": "53f570f015ac2086597ab62accc6ad08600e2994577ac622263f17e9de39d2e2",
+      "bytes": 30
+    },
+    {
+      "path": "alpine-baselayout/alpine-baselayout.pre-install",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/alpine-baselayout.pre-install",
+      "sha256": "28ecff91a36f438ca26bc8cc08d857863378aa94eab399a1f413e52501b86f85",
+      "bytes": 56
+    },
+    {
+      "path": "alpine-baselayout/alpine-baselayout.pre-upgrade",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/alpine-baselayout.pre-upgrade",
+      "sha256": "3f35fa5402d397389f366e8934ba0f800a017a149f4281dc8c22762419e47e10",
+      "bytes": 944
+    },
+    {
+      "path": "alpine-baselayout/blacklist.conf",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/blacklist.conf",
+      "sha256": "0e9ab848289bfb20b9b066d05c8b1383a7c92b97ff8072a50806054b5d3fd739",
+      "bytes": 2247
+    },
+    {
+      "path": "alpine-baselayout/color_prompt.sh.disabled",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/color_prompt.sh.disabled",
+      "sha256": "ba24425c6864a5d17fa0fdaf914c4d21419e47c4d62080c33830af059fe46617",
+      "bytes": 447
+    },
+    {
+      "path": "alpine-baselayout/crontab",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/crontab",
+      "sha256": "575d810a9fae5f2f0671c9b2c0ce973e46c7207fbe5cb8d1b0d1836a6a0470e3",
+      "bytes": 283
+    },
+    {
+      "path": "alpine-baselayout/group",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/group",
+      "sha256": "6fb6ab5a5526e6f4896b70c7e3c350fd475158a1f0d7b5fc0f3f9bd57f1c3be8",
+      "bytes": 510
+    },
+    {
+      "path": "alpine-baselayout/hier.7",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/hier.7",
+      "sha256": "8a91913d8a05ad57316355ee74d966210a6eae7bd850d46dac53e799d3981cc2",
+      "bytes": 6855
+    },
+    {
+      "path": "alpine-baselayout/i386.conf",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/i386.conf",
+      "sha256": "6c46c4cbfb8b7594f19eb94801a350fa2221ae9ac5239a8819d15555caa76ae8",
+      "bytes": 122
+    },
+    {
+      "path": "alpine-baselayout/inittab",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/inittab",
+      "sha256": "7326d8ad56bf5fea63b1ca516a747ff6e6723e25ae84a93c31620b03de6c001d",
+      "bytes": 570
+    },
+    {
+      "path": "alpine-baselayout/passwd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/passwd",
+      "sha256": "31a94f06f17bc3b9085fccab1d0fa6ee9e79c4a1e4d91f617fa5de95863be015",
+      "bytes": 702
+    },
+    {
+      "path": "alpine-baselayout/profile",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/profile",
+      "sha256": "87e8643d3ce156de0c09370d4d39446f30bd00d264bea248abc191c4d7b9df3e",
+      "bytes": 547
+    },
+    {
+      "path": "alpine-baselayout/protocols-6.4",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/protocols-6.4",
+      "sha256": "4959498abbadaa1e50894a266f8d0d94500101cfe5b5f09dcad82e9d5bdfab46",
+      "bytes": 3144,
+      "sha512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15"
+    },
+    {
+      "path": "alpine-baselayout/services-6.4",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/services-6.4",
+      "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48",
+      "bytes": 12813,
+      "sha512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+    },
+    {
+      "path": "alpine-baselayout/usr_merge_nag.sh",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/60a7585bbab2fa0f762504eb617dbca90216e31f/main/alpine-baselayout/usr_merge_nag.sh",
+      "sha256": "ffab41e32add88a13483309172c22da013f50a82bc552b488765254a6e92115c",
+      "bytes": 677
+    },
+    {
+      "path": "alpine-keys/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/APKBUILD",
+      "sha256": "cb352e13b9e481b424763bd36d3afdb81ac308e508abed15eb7175530050bd3f",
+      "bytes": 5259
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-4a6a0840.rsa.pub",
+      "sha256": "9c102bcc376af1498d549b77bdbfa815ae86faa1d2d82f040e616b18ef2df2d4",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-5243ef4b.rsa.pub",
+      "sha256": "ebf31683b56410ecc4c00acd9f6e2839e237a3b62b5ae7ef686705c7ba0396a9",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-524d27bb.rsa.pub",
+      "sha256": "1bb2a846c0ea4ca9d0e7862f970863857fc33c32f5506098c636a62a726a847b",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-5261cecb.rsa.pub",
+      "sha256": "12f899e55a7691225603d6fb3324940fc51cd7f133e7ead788663c2b7eecb00c",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-58199dcc.rsa.pub",
+      "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-58cbb476.rsa.pub",
+      "sha256": "9a4cd858d9710963848e6d5f555325dc199d1c952b01cf6e64da2c15deedbd97",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-58e4f17d.rsa.pub",
+      "sha256": "780b3ed41786772cbc7b68136546fa3f897f28a23b30c72dde6225319c44cfff",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-5e69ca50.rsa.pub",
+      "sha256": "59c01c57b446633249f67c04b115dd6787f4378f183dff2bbf65406df93f176d",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-60ac2099.rsa.pub",
+      "sha256": "db0b49163f07ffba64a5ca198bcf1688610b0bd1f0d8d5afeaf78559d73f2278",
+      "bytes": 451
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-6165ee59.rsa.pub",
+      "sha256": "207e4696d3c05f7cb05966aee557307151f1f00217af4143c1bcaf33b8df733f",
+      "bytes": 800
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-61666e3f.rsa.pub",
+      "sha256": "128d34d4aec39b0daedea8163cd8dc24dff36fd3d848630ab97eeb1d3084bbb3",
+      "bytes": 800
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-616a9724.rsa.pub",
+      "sha256": "10877cce0a935e46ad88cb79e174a2491680508eccda08e92bf04fb9bf37fbc1",
+      "bytes": 800
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-616abc23.rsa.pub",
+      "sha256": "4a095a9daca86da496a3cd9adcd95ee2197fdbeb84638656d469f05a4d740751",
+      "bytes": 800
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-616ac3bc.rsa.pub",
+      "sha256": "0caf5662fde45616d88cfd7021b7bda269a2fcaf311e51c48945a967a609ec0b",
+      "bytes": 800
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-616adfeb.rsa.pub",
+      "sha256": "ebe717d228555aa58133c202314a451f81e71f174781fd7ff8d8970d6cfa60da",
+      "bytes": 800
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-616ae350.rsa.pub",
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d",
+      "bytes": 800
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-616db30d.rsa.pub",
+      "sha256": "40a216cbd163f22e5f16a9e0929de7cde221b9cbae8e36aa368b1e128afe0a31",
+      "bytes": 800
+    },
+    {
+      "path": "alpine-keys/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b9f23becced4d7b3ccc0fa0f28530243ccd314a0/main/alpine-keys/alpine-devel%40lists.alpinelinux.org-66ba20fe.rsa.pub",
+      "sha256": "7cf4cb8314e6ccc985b0d7f1aa0c6e0a81e3588f69a41f383af7a63d1ba61793",
+      "bytes": 800
+    },
+    {
+      "path": "apk-tools/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/13685e8f2cf1c103cbba2fb9efcfcf19f4918df0/main/apk-tools/APKBUILD",
+      "sha256": "092d5c1a4957bf585a4c9d27a7c68cfa07e54cffeac57b1eec154675d54d50b0",
+      "bytes": 3962
+    },
+    {
+      "path": "apk-tools/apk-tools-v3.0.9.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/apk-tools-v3.0.9.tar.gz",
+      "sha256": "0063029a3eb228fd494b6804613ac53c30372a1a79ac83e23cefa78368767726",
+      "bytes": 392363,
+      "sha512": "933f9a3645e225a8e433951e57fce979d68a933b5cc066591f5da35c561c07ea476c0ada184fa81ab8eea1431f9b475735ad68c598072e26c0a74debf65a680f"
+    },
+    {
+      "path": "apk-tools/repo-hash-sha1.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/13685e8f2cf1c103cbba2fb9efcfcf19f4918df0/main/apk-tools/repo-hash-sha1.patch",
+      "sha256": "0ef3ecc88a5c627ee9486632bbc26e66dd0073e6a9be0c143b25c6e366162df0",
+      "bytes": 1245
+    },
+    {
+      "path": "busybox/0001-awk-fix-handling-of-literal-backslashes-in-replaceme.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-awk-fix-handling-of-literal-backslashes-in-replaceme.patch",
+      "sha256": "522e48b25b320b854885419f3ee3a092bd58ad2ed111da87a57cafbc8420feae",
+      "bytes": 2187
+    },
+    {
+      "path": "busybox/0001-blkdiscard-ship-link-to-sbin-instead-of-usr-bin.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-blkdiscard-ship-link-to-sbin-instead-of-usr-bin.patch",
+      "sha256": "f490ce643412a33dfd3c92aaaeff501a10c0f78662172d1cf55e5d632b7f8033",
+      "bytes": 1100
+    },
+    {
+      "path": "busybox/0001-hexdump-fix-regression-with-n4-e-u.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-hexdump-fix-regression-with-n4-e-u.patch",
+      "sha256": "c289b3ed7096557846069f6814e063226b2552e6d26a959c9e35116469dddf35",
+      "bytes": 1619
+    },
+    {
+      "path": "busybox/0001-init-add-support-for-separate-reboot-action.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-init-add-support-for-separate-reboot-action.patch",
+      "sha256": "df5b272582ebf19de062341469ade926b1c747278871190855ac0d16c079f519",
+      "bytes": 7263
+    },
+    {
+      "path": "busybox/0001-mount-fix-parsing-proc-mounts-with-long-lines.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-mount-fix-parsing-proc-mounts-with-long-lines.patch",
+      "sha256": "5971026ad9e4b252370bf4be615f7da6ab146cccc58a7e5cb3f21b92c32ae50d",
+      "bytes": 2098
+    },
+    {
+      "path": "busybox/0001-netstat-sanitize-process-names.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-netstat-sanitize-process-names.patch",
+      "sha256": "daf4282120acbc4eb1d90721565d2e01c9ddc3eeeabed4c5f5faa04fe3d33dd3",
+      "bytes": 970
+    },
+    {
+      "path": "busybox/0001-tar-fix-16018-masking-of-potentially-malicious-tar-cpio-content.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-tar-fix-16018-masking-of-potentially-malicious-tar-cpio-content.patch",
+      "sha256": "8b4262ffbaaa721d3c1d6a2b1deb84a794a99252b1b15e974ec76ccb9eb3c517",
+      "bytes": 3442
+    },
+    {
+      "path": "busybox/0001-tar-fix-TOCTOU-symlink-race-condition.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-tar-fix-TOCTOU-symlink-race-condition.patch",
+      "sha256": "1a65d0870075fc83d58d75e91a2e518d1bee1898083086fb950281eb79b7d3a8",
+      "bytes": 1103
+    },
+    {
+      "path": "busybox/0001-tunctl-fix-segfault-on-ioctl-failure.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-tunctl-fix-segfault-on-ioctl-failure.patch",
+      "sha256": "d8488651d7af4450310dce234bc62cf5737a473478f67e298a1ad50c6205a78c",
+      "bytes": 1387
+    },
+    {
+      "path": "busybox/0001-wget-add-header-Accept.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0001-wget-add-header-Accept.patch",
+      "sha256": "0edc53c34e0b7f82efb4010ac417c42c182890088f83944f1fb557ba5826968b",
+      "bytes": 3158
+    },
+    {
+      "path": "busybox/0002-adduser-default-to-sbin-nologin-as-shell-for-system-.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0002-adduser-default-to-sbin-nologin-as-shell-for-system-.patch",
+      "sha256": "1f7d95849b0cda0a75d608afca994d782f0a67fe0f1cb47578424ebadeb266c7",
+      "bytes": 789
+    },
+    {
+      "path": "busybox/0003-ash-add-built-in-BB_ASH_VERSION-variable.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0003-ash-add-built-in-BB_ASH_VERSION-variable.patch",
+      "sha256": "9059fe07e7a872ed16e66f9cb711dbfcf4d5d28308f20dd9a6c36956326911c9",
+      "bytes": 3423
+    },
+    {
+      "path": "busybox/0004-Avoid-redefined-warnings-when-buiding-with-utmps.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0004-Avoid-redefined-warnings-when-buiding-with-utmps.patch",
+      "sha256": "8ac54787fe6bfeb42a6c13e49b39ac7c61e839c4cea243d273c71ba10f1b4a2c",
+      "bytes": 3226
+    },
+    {
+      "path": "busybox/0005-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0005-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+      "sha256": "3d16e43c11fa3afeb441c64129071168ce9a7a9e584fc78ccc18bbae99feda87",
+      "bytes": 1313
+    },
+    {
+      "path": "busybox/0006-modinfo-add-k-option-for-kernel-version.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0006-modinfo-add-k-option-for-kernel-version.patch",
+      "sha256": "6832669fa413d9a236a22bb4d0519e6cc89771a0ef24abd723afd99ce52e900f",
+      "bytes": 4906
+    },
+    {
+      "path": "busybox/0007-nologin-Install-applet-to-sbin-instead-of-usr-sbin.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0007-nologin-Install-applet-to-sbin-instead-of-usr-sbin.patch",
+      "sha256": "3bf06e5cdd1a0d4a0ad541c8a838004fd0c4e46e44ad3af6d146ad2f69967d3b",
+      "bytes": 1064
+    },
+    {
+      "path": "busybox/0008-pgrep-add-support-for-matching-against-UID-and-RUID.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0008-pgrep-add-support-for-matching-against-UID-and-RUID.patch",
+      "sha256": "c43b6ede059656adb473481aff2aa29239d232b998f735302e97a324650e77a3",
+      "bytes": 4704
+    },
+    {
+      "path": "busybox/0009-properly-fix-wget-https-support.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0009-properly-fix-wget-https-support.patch",
+      "sha256": "4be0a9d28acaa4c117c694a4816fad4a2d3f78e224676dfc2d1407d3ad0dc17a",
+      "bytes": 2560
+    },
+    {
+      "path": "busybox/0010-fsck-resolve-LABEL-.-UUID-.-spec-to-device.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0010-fsck-resolve-LABEL-.-UUID-.-spec-to-device.patch",
+      "sha256": "f45615c7a985b30465da5d93a3535404636f45a83cbeefafbd0bcb6b0c86371f",
+      "bytes": 1986
+    },
+    {
+      "path": "busybox/0011-nslookup-sanitize-all-printed-strings-with-printable.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0011-nslookup-sanitize-all-printed-strings-with-printable.patch",
+      "sha256": "a1f28268047e9e268f9760f3f3c9bf53f41eb5a712e0922f105dd23b96c00dc7",
+      "bytes": 2412
+    },
+    {
+      "path": "busybox/0012-ash-exec-busybox.static.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0012-ash-exec-busybox.static.patch",
+      "sha256": "813555bb69bc9b97ff3d7ec14569eb2763ec16bfd9650bba5f1f08ba5cd4226c",
+      "bytes": 841
+    },
+    {
+      "path": "busybox/0013-app-location-for-cpio-vi-and-lspci.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0013-app-location-for-cpio-vi-and-lspci.patch",
+      "sha256": "7f083b5705dac1cfa80953e32e83aaa65e4234c41a59f1578bfc403a1abf4eed",
+      "bytes": 1730
+    },
+    {
+      "path": "busybox/0014-udhcpc-set-default-discover-retries-to-5.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0014-udhcpc-set-default-discover-retries-to-5.patch",
+      "sha256": "3e306b052a2df4134de61012de907893aebeb9cd107e9410e81770d60608c41d",
+      "bytes": 2459
+    },
+    {
+      "path": "busybox/0015-ping-make-ping-work-without-root-privileges.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0015-ping-make-ping-work-without-root-privileges.patch",
+      "sha256": "802827589eb1c04f634ba8f69158cf0ba87e41061935ba5047ccc8322bf20f41",
+      "bytes": 6389
+    },
+    {
+      "path": "busybox/0016-fbsplash-support-console-switching.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0016-fbsplash-support-console-switching.patch",
+      "sha256": "4db1b0fe9178c1a04f8ea63a9915db86159120398e8bd619c0231afa303472d4",
+      "bytes": 5465
+    },
+    {
+      "path": "busybox/0017-fbsplash-support-image-and-bar-alignment-and-positio.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0017-fbsplash-support-image-and-bar-alignment-and-positio.patch",
+      "sha256": "d128fa633cfad0845d6bd5f0aee634ab9971b2edd6001ad91d99b3c1be8aee91",
+      "bytes": 5655
+    },
+    {
+      "path": "busybox/0018-depmod-support-generating-kmod-binary-index-files.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0018-depmod-support-generating-kmod-binary-index-files.patch",
+      "sha256": "6817e14f68dae612a91aa7d75e76b1212a5bba8e9cfdff11336e606bdeed98eb",
+      "bytes": 14161
+    },
+    {
+      "path": "busybox/0019-Add-flag-for-not-following-symlinks-when-recursing.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0019-Add-flag-for-not-following-symlinks-when-recursing.patch",
+      "sha256": "a4f0e598874e0229071c6fe59380cd6c739d68ecbc74e1eef2de76e60ea49030",
+      "bytes": 2471
+    },
+    {
+      "path": "busybox/0020-udhcpc-Don-t-background-if-n-is-given.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0020-udhcpc-Don-t-background-if-n-is-given.patch",
+      "sha256": "3cc2b21429514b57d75e66a48b6e4c2068c931f91e993e8625a8f22d04daad4b",
+      "bytes": 3578
+    },
+    {
+      "path": "busybox/0021-tests-fix-tarball-creation.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0021-tests-fix-tarball-creation.patch",
+      "sha256": "dd4c10e0d2a1479d2367cf116e05bda09f0f2921636f65af99428d0cff542412",
+      "bytes": 1012
+    },
+    {
+      "path": "busybox/0022-tests-musl-doesn-t-seem-to-recognize-UTC0-as-a-timez.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0022-tests-musl-doesn-t-seem-to-recognize-UTC0-as-a-timez.patch",
+      "sha256": "ab1f225416915acf048a2cce3571dbbe942ecd7b114492401b9e0634567e633a",
+      "bytes": 1258
+    },
+    {
+      "path": "busybox/0023-Hackfix-to-disable-HW-acceleration-for-MD5-SHA1-on-x.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0023-Hackfix-to-disable-HW-acceleration-for-MD5-SHA1-on-x.patch",
+      "sha256": "bb9858725f62c1aec9baeeace4a217a4a216ae8488a4a04e92fc225ef4f063c5",
+      "bytes": 1731
+    },
+    {
+      "path": "busybox/0024-umount-Implement-O-option-to-unmount-by-mount-option.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0024-umount-Implement-O-option-to-unmount-by-mount-option.patch",
+      "sha256": "fe1b1ed4983c26960bf9d88062e52f6f1f2735a54d15234361d2b2c53eef14ce",
+      "bytes": 6560
+    },
+    {
+      "path": "busybox/0025-find-fix-xdev-depth-and-delete.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0025-find-fix-xdev-depth-and-delete.patch",
+      "sha256": "d88146dbec6996345b825805408a8c855e616decb4ad25555012b37d605c6b62",
+      "bytes": 8172
+    },
+    {
+      "path": "busybox/0026-awk.c-fix-CVE-2023-42366-bug-15874.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0026-awk.c-fix-CVE-2023-42366-bug-15874.patch",
+      "sha256": "34a52455ba3866c43d53558047fa40edba5118218930a3f860d1d343dc7d09a8",
+      "bytes": 926
+    },
+    {
+      "path": "busybox/0027-awk-Mark-test-for-handling-of-start-of-word-pattern-.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0027-awk-Mark-test-for-handling-of-start-of-word-pattern-.patch",
+      "sha256": "f478b2c38a12fad318b43839f4aa97c6116087d4c986ed6ce11320e19b8409c1",
+      "bytes": 1572
+    },
+    {
+      "path": "busybox/0028-od-Skip-od-B-on-big-endian.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0028-od-Skip-od-B-on-big-endian.patch",
+      "sha256": "83483a14589224a6f7e7c03883abd8b54d68dc46f00628be59a61ecc68d79067",
+      "bytes": 785
+    },
+    {
+      "path": "busybox/0029-ash-reject-unknown-long-options.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0029-ash-reject-unknown-long-options.patch",
+      "sha256": "4ed1b9592b75abb740878804dc8cc48cffc5e6da6cd6d4319a8c35082b6b1a77",
+      "bytes": 1500
+    },
+    {
+      "path": "busybox/0030-hexdump-Skip-a-single-test-on-big-endian-systems.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0030-hexdump-Skip-a-single-test-on-big-endian-systems.patch",
+      "sha256": "a03e66c5768d4fa5acb2778943019c1ccc96c9f7f5b8b56206df917c9d28967c",
+      "bytes": 1101
+    },
+    {
+      "path": "busybox/0031-syslogd-fix-wrong-OPT_locallog-flag-detection.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0031-syslogd-fix-wrong-OPT_locallog-flag-detection.patch",
+      "sha256": "a4b8e95aefd53ac360bfc898f0f08ca7d86ef5178058a3499783a99e37247412",
+      "bytes": 1225
+    },
+    {
+      "path": "busybox/0032-lineedit-fix-some-tab-completions-written-to-stdout.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0032-lineedit-fix-some-tab-completions-written-to-stdout.patch",
+      "sha256": "032a2e416980a21a6dca1b702543b29b675a8ef843998d9c24d31eacb7fc27cb",
+      "bytes": 1551
+    },
+    {
+      "path": "busybox/0033-lineedit-use-stdout-for-shell-history-builtin.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0033-lineedit-use-stdout-for-shell-history-builtin.patch",
+      "sha256": "61265873d32d0d0b12c429a736de6c949f0dbcd434e1ead1765bf3fd19cfc084",
+      "bytes": 1499
+    },
+    {
+      "path": "busybox/0034-adduser-remove-preconfigured-GECOS-full-name-field.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0034-adduser-remove-preconfigured-GECOS-full-name-field.patch",
+      "sha256": "b1b62318d5b4550c2a4ae6cad74330bbb9159dacdd8f0617759311d9d977dbbf",
+      "bytes": 1602
+    },
+    {
+      "path": "busybox/0035-cpio-map-F-to-file-long-option.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/0035-cpio-map-F-to-file-long-option.patch",
+      "sha256": "6a65af49b8497220eb8ef502167d76bf12a30f7cf1a12eb620041e1efd0747b5",
+      "bytes": 998
+    },
+    {
+      "path": "busybox/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/APKBUILD",
+      "sha256": "c66636bf4e352f905fac121282cf75a02d96b21e6d47242702129bdcef954e9d",
+      "bytes": 24763
+    },
+    {
+      "path": "busybox/acpid-poweroff.sh",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/acpid-poweroff.sh",
+      "sha256": "745a5f25dd586f7574f5867fdb3d9b0f7cda97224cadc7a178fc72e26b51b7e7",
+      "bytes": 19
+    },
+    {
+      "path": "busybox/acpid.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/acpid.initd",
+      "sha256": "e9a57d04084733e20b57c4f17e94e8d277ef42f2836f33d96be1250e9672b2a8",
+      "bytes": 267
+    },
+    {
+      "path": "busybox/acpid.logrotate",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/acpid.logrotate",
+      "sha256": "d608a3b7715886b5735def0cc50a6359fd364fac2e0e0a459c588c04be471031",
+      "bytes": 140
+    },
+    {
+      "path": "busybox/bbsuid.c",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/bbsuid.c",
+      "sha256": "99f6275a53a4005d8f03d87e5361699419b33a52b2b2e2fe1c45e90ab6d51f58",
+      "bytes": 2182
+    },
+    {
+      "path": "busybox/busybox-1.37.0.tar.bz2",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/busybox-1.37.0.tar.bz2",
+      "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+      "bytes": 2565764,
+      "sha512": "ad8fd06f082699774f990a53d7a73b189ed404fe0a2166aff13eae4d9d8ee5c9239493befe949c98801fe7897520dbff3ed0224faa7205854ce4fa975e18467e"
+    },
+    {
+      "path": "busybox/busybox-extras.post-install",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/busybox-extras.post-install",
+      "sha256": "d9fc2353305920237a46b75c8b184166e6a2f9b6aaba5c96ed80d5234534141c",
+      "bytes": 79
+    },
+    {
+      "path": "busybox/busybox-extras.pre-deinstall",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/busybox-extras.pre-deinstall",
+      "sha256": "921289ece87e6a645d15dcd7fea4cd96e3c1a3ad393f7a98f6cad03bb7266aea",
+      "bytes": 195
+    },
+    {
+      "path": "busybox/busybox.post-install",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/busybox.post-install",
+      "sha256": "13c120a1c714ecafa7fe1fc748406a89dfffc549118ebce324b53d4bbb4ba75f",
+      "bytes": 335
+    },
+    {
+      "path": "busybox/busybox.post-upgrade",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/busybox.post-upgrade",
+      "sha256": "3cf0a22d2d6c6ed34be6b77ed3973b7c0b7434525744026c0159f5a76f827f49",
+      "bytes": 1640
+    },
+    {
+      "path": "busybox/busybox.trigger",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/busybox.trigger",
+      "sha256": "c7840b111dd82669de2074ea3c7e345c063928db2bbff650a81289777b3ff98f",
+      "bytes": 576
+    },
+    {
+      "path": "busybox/busyboxconfig",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/busyboxconfig",
+      "sha256": "65b29f6085cd79ab5f032d7e4299534a86c3efad240e78c16186a19bf847fcca",
+      "bytes": 31637
+    },
+    {
+      "path": "busybox/busyboxconfig-extras",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/busyboxconfig-extras",
+      "sha256": "1d539797a78b17e815acb6afb97e8883fe65d0c094801395c014ac5f7b3a7e98",
+      "bytes": 37893
+    },
+    {
+      "path": "busybox/crond.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/crond.confd",
+      "sha256": "d058d9ed0824f877b4e88158fe25d71ad76fca4b71542c4c6d7991ee2ecd20f8",
+      "bytes": 54
+    },
+    {
+      "path": "busybox/crond.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/crond.initd",
+      "sha256": "9c7955d5227326ea4a1e55c225606e34d148a831cca3e05b23ad5c58f525c8e0",
+      "bytes": 204
+    },
+    {
+      "path": "busybox/dad.if-up",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/dad.if-up",
+      "sha256": "2fd20d1bc67d9ee711990002b24f156635a73f56b8935b2f76592938817fa4e7",
+      "bytes": 285
+    },
+    {
+      "path": "busybox/default.script",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/default.script",
+      "sha256": "c7b39bba4d7f1ce05dbdeba7d2fd97b96a8c3c0c1ebc0259f641fb8e1c3827d2",
+      "bytes": 4010
+    },
+    {
+      "path": "busybox/dnsd.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/dnsd.initd",
+      "sha256": "4a2b86475c9a3e06729265093cfc71711575089472b68671fe59158999f829c3",
+      "bytes": 198
+    },
+    {
+      "path": "busybox/httpd.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/httpd.confd",
+      "sha256": "7dfc9491d4ce0c25aa12785932bd83fc4ceba8c9ed58a5b0f0c4579e84c676ea",
+      "bytes": 347
+    },
+    {
+      "path": "busybox/httpd.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/httpd.initd",
+      "sha256": "d29cd14891556fb491481f0e95721573b2ae30b3390b8076540b163c437a1b20",
+      "bytes": 278
+    },
+    {
+      "path": "busybox/inetd.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/inetd.initd",
+      "sha256": "bc35f55a9cb9930f5ffbde4cd93037b29a384b155a45a9bd1e1c7ea0a9139138",
+      "bytes": 216
+    },
+    {
+      "path": "busybox/klogd.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/klogd.confd",
+      "sha256": "f6cd63d6e5f384dcb01a4906c9a0b6c5923794380235dfe0d79b48a686b03c5d",
+      "bytes": 14
+    },
+    {
+      "path": "busybox/klogd.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/klogd.initd",
+      "sha256": "855bf399d4c689dcb8c67a1062e02f1f925297eb18e7ac6942219ab84330a547",
+      "bytes": 280
+    },
+    {
+      "path": "busybox/loadkmap.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/loadkmap.confd",
+      "sha256": "85de66e8a23c60061d8ddf20075ce89ae3cab368a4b995aa863a6e9ec552a0d0",
+      "bytes": 111
+    },
+    {
+      "path": "busybox/loadkmap.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/loadkmap.initd",
+      "sha256": "99f679902e7addf649a54a5cea0cf9aec63922aa886100419c11184339eed22d",
+      "bytes": 293
+    },
+    {
+      "path": "busybox/mdev.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/mdev.initd",
+      "sha256": "754d37775157f138ed8834e041765ee6aed3a14915a783be480d1f34a6d5783d",
+      "bytes": 745
+    },
+    {
+      "path": "busybox/ntpd.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/ntpd.confd",
+      "sha256": "4224e5c6b5ffeb815c15f3e9f17ddaa169d4e6b7da169dbd0939fe06dbe8914d",
+      "bytes": 106
+    },
+    {
+      "path": "busybox/ntpd.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/ntpd.initd",
+      "sha256": "7c64ee24b972bee7397407955198d3d336c71deb83a784c7e2656709802c0040",
+      "bytes": 305
+    },
+    {
+      "path": "busybox/rdate.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/rdate.confd",
+      "sha256": "521f5171e20a353e68155620ce7c847c53dcfb7c45ab02d7566efd99cff2dbf2",
+      "bytes": 48
+    },
+    {
+      "path": "busybox/rdate.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/rdate.initd",
+      "sha256": "0c6eb4dc269386472f475cf9c549ba53b73aa33f044fbfb3b6bc6dd2574bb341",
+      "bytes": 253
+    },
+    {
+      "path": "busybox/securetty",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/securetty",
+      "sha256": "713fcea5109728883b9147e822429133fcc8b5e253afd3c2a197b10cd0bc3b4d",
+      "bytes": 156
+    },
+    {
+      "path": "busybox/ssl_client.c",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/ssl_client.c",
+      "sha256": "f36fb83637a12fe0706f828a3e9a4181ac6ed452b59d5d30fcf4dbe1884b8aed",
+      "bytes": 3418
+    },
+    {
+      "path": "busybox/syslog.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/syslog.confd",
+      "sha256": "47b6e2ae625578903f8cf78410a981ab3103cb6de156a853034c57363bf39e0a",
+      "bytes": 18
+    },
+    {
+      "path": "busybox/syslog.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/syslog.initd",
+      "sha256": "f5e471c5bf96a706655b043516403f7aabe2c893f9597e345aa625b6a6375a7f",
+      "bytes": 292
+    },
+    {
+      "path": "busybox/udhcpc.conf",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/udhcpc.conf",
+      "sha256": "5b372209e01cda07c87b8afa6d1ab3d7e8daf18a1f2332d744203a6dc289eb1a",
+      "bytes": 287
+    },
+    {
+      "path": "busybox/udhcpd.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/udhcpd.initd",
+      "sha256": "5c2d05f2cb2a47847c345881ea41de15afe7d1c10f76f8e3cbbadeb0cba4dc50",
+      "bytes": 202
+    },
+    {
+      "path": "busybox/watchdog.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/watchdog.confd",
+      "sha256": "77f6f9069afdbb477a7e822aa2c7265d64fd22fdd9338bb3beb0cee901d202ce",
+      "bytes": 40
+    },
+    {
+      "path": "busybox/watchdog.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox/watchdog.initd",
+      "sha256": "8bf9f4caa14f2e0a1ded5f76130bfec07c325e89045e5ba6fc10f890270b5752",
+      "bytes": 315
+    },
+    {
+      "path": "bzip2/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/APKBUILD",
+      "sha256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "bytes": 2540
+    },
+    {
+      "path": "bzip2/bzip2-1.0.2-progress.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/bzip2-1.0.2-progress.patch",
+      "sha256": "a76f6d082a1a1fef2eff111177d7c7568e1d457fb2b98cde71bbbe6ea1c7c787",
+      "bytes": 6141
+    },
+    {
+      "path": "bzip2/bzip2-1.0.3-no-test.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/bzip2-1.0.3-no-test.patch",
+      "sha256": "3478e797662d85996c03d3b7612d548d2d377fe7efc3dc190332741a11082ef6",
+      "bytes": 165
+    },
+    {
+      "path": "bzip2/bzip2-1.0.4-makefile-CFLAGS.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/bzip2-1.0.4-makefile-CFLAGS.patch",
+      "sha256": "f8cc63dcebef734154cc36c3ef963158ff2be6fc2d183cff49b627d570336628",
+      "bytes": 585
+    },
+    {
+      "path": "bzip2/bzip2-1.0.4-man-links.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/bzip2-1.0.4-man-links.patch",
+      "sha256": "1fc9d91f3f7bd3eecd86149b9c95b3162d9d7956f7de543aa8bc41cbcd04f88b",
+      "bytes": 413
+    },
+    {
+      "path": "bzip2/bzip2-1.0.8.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/bzip2-1.0.8.tar.gz",
+      "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+      "bytes": 810029,
+      "sha512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3"
+    },
+    {
+      "path": "bzip2/bzip2.pc.in",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/bzip2.pc.in",
+      "sha256": "eca9d8cd6376df1fb5442667c603032023fb21d8d183684550da0b96ade39654",
+      "bytes": 230
+    },
+    {
+      "path": "bzip2/saneso.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/33283848034c9885d984c8e8697c645c57324938/main/bzip2/saneso.patch",
+      "sha256": "0d6e3221c3db90ccbaec2c3c44afdfdd055093f4650a4e2f1a9b97cf48b69671",
+      "bytes": 728
+    },
+    {
+      "path": "ca-certificates/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/e78f5987166c6ffbe23f6472e2e8f040298fe2da/main/ca-certificates/APKBUILD",
+      "sha256": "7b35fb8e11790105578f47d57a3b22831227b0d8ad7d064e575bad146023f3da",
+      "bytes": 2520
+    },
+    {
+      "path": "ca-certificates/ca-certificates-20261020.tar.bz2",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/ca-certificates-20261020.tar.bz2",
+      "sha256": "1048bc7f50fa42a6621bc2f8816173f89a0c0098f26dff072bc8fe40af714400",
+      "bytes": 230531,
+      "sha512": "d28eb01751b1a914ffb5d8cb99e662f0a35a95148c21dcf98de1ab3108b54db9714a99472d07715023867f4f76a21f2a79a2bc1c7e9876ce5167fdd865ad2dd7"
+    },
+    {
+      "path": "ca-certificates/ca-certificates.post-deinstall",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/e78f5987166c6ffbe23f6472e2e8f040298fe2da/main/ca-certificates/ca-certificates.post-deinstall",
+      "sha256": "9523860edc396093bd41270c6e33a569a30657e2ffd729829514ee6b6d54d652",
+      "bytes": 137
+    },
+    {
+      "path": "ca-certificates/ca-certificates.trigger",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/e78f5987166c6ffbe23f6472e2e8f040298fe2da/main/ca-certificates/ca-certificates.trigger",
+      "sha256": "1bf77c8eae3220b1bd7dd86561d0899315f51d72257c1aeb4066072ed4304fe5",
+      "bytes": 67
+    },
+    {
+      "path": "elfutils/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f13294206888f3dd44ed74a8eb3dd9934499e81/main/elfutils/APKBUILD",
+      "sha256": "57b8c49081d81828697e169512ec93943ae2d376a407f34b8062b5667ff41684",
+      "bytes": 3671
+    },
+    {
+      "path": "elfutils/elfutils-0.195.tar.bz2",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/elfutils-0.195.tar.bz2",
+      "sha256": "37629fdf7f1f3dc2818e138fca2b8094177d6c2d0f701d3bb650a561218dc026",
+      "bytes": 12032640,
+      "sha512": "e1e1fdf4f7f72bf520deb0103bb8fd208dc247bab14af100c6fb56d38c0ef6c6d54ff5bd15b84e4f70e2b2ea481e5999fea2842360f8932a861122df79b5fc8f"
+    },
+    {
+      "path": "elfutils/fix-aarch64_fregs.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f13294206888f3dd44ed74a8eb3dd9934499e81/main/elfutils/fix-aarch64_fregs.patch",
+      "sha256": "a5b131c65927da751aae47a476f26e59ce53300777d54aef6c65c1eceef1a12d",
+      "bytes": 496
+    },
+    {
+      "path": "elfutils/fix-uninitialized.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f13294206888f3dd44ed74a8eb3dd9934499e81/main/elfutils/fix-uninitialized.patch",
+      "sha256": "ee94f9ab26049f8100db1b6bfc760454f5a220190a5eb907faee65129ec9e962",
+      "bytes": 492
+    },
+    {
+      "path": "elfutils/musl-asm-ptrace-h.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f13294206888f3dd44ed74a8eb3dd9934499e81/main/elfutils/musl-asm-ptrace-h.patch",
+      "sha256": "f03d703dc76002413f4cd04e82c1da79365885df65fbd4eb660f1de42ee41ba9",
+      "bytes": 303
+    },
+    {
+      "path": "elfutils/musl-macros.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f13294206888f3dd44ed74a8eb3dd9934499e81/main/elfutils/musl-macros.patch",
+      "sha256": "8e3924f08d4af34a45d0059224ea42b7afdc43837d053243e855cdaf295dde67",
+      "bytes": 2615
+    },
+    {
+      "path": "gdbm/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/1ea03990396db618edfcc8a9a0bc6b72662bac8f/main/gdbm/APKBUILD",
+      "sha256": "862f63ae6868bb40b80a3da3c97d6e603af549e05c3051ceadcfa4ad7b135f1b",
+      "bytes": 1078
+    },
+    {
+      "path": "gdbm/gdbm-1.26.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/gdbm-1.26.tar.gz",
+      "sha256": "6a24504a14de4a744103dcb936be976df6fbe88ccff26065e54c1c47946f4a5e",
+      "bytes": 1226591,
+      "sha512": "44aafe254f0950a8f5215d8f1337674f07b19f2a375f6eb19a7e39690028c80c3774b705c2b76b470ae74042b21f2ca77d02f6f57aa2ee50296db801220a3352"
+    },
+    {
+      "path": "iproute2/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3ee752ad0c8445c8105177cd5cebdd730789bcd8/main/iproute2/APKBUILD",
+      "sha256": "1e5b3eb33e64b433f55d597f9236ae615d63e0b8900d4e5ab3e6eea81d5bb73b",
+      "bytes": 1827
+    },
+    {
+      "path": "iproute2/iproute2-v7.0.0.tar.xz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/iproute2-v7.0.0.tar.xz",
+      "sha256": "3d40cffb6219c35de4771f63d3a280ef7e9bb11038eb7c45a47e5538b6fe102f",
+      "bytes": 962212,
+      "sha512": "ece3719bf52852d7b28f225d85f600e6538dfe226d6efe5c74169e37768eb05baad22f2ab429c5460603f4aa9464a26030ad95ee8e7b9e05323b48b9ed8d22c0"
+    },
+    {
+      "path": "iproute2/iproute2.post-install",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/3ee752ad0c8445c8105177cd5cebdd730789bcd8/main/iproute2/iproute2.post-install",
+      "sha256": "abc97f1c4a4cbb0290c8cf5d1e9b2c05b51e09883320618e8fd0d8e415f1d760",
+      "bytes": 88
+    },
+    {
+      "path": "iptables/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8848fb97f5ec1aa887b836cf412d88eaabe312b6/main/iptables/APKBUILD",
+      "sha256": "f57421723dd584e83de5af2a7c698bd948ddf9d36be7f4c8e79eb16beb98c94d",
+      "bytes": 4107
+    },
+    {
+      "path": "iptables/ebtables.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8848fb97f5ec1aa887b836cf412d88eaabe312b6/main/iptables/ebtables.confd",
+      "sha256": "83e3716eb394682becdac8f810edb062173fc18e76506d8fac2293fda2ba2ffb",
+      "bytes": 459
+    },
+    {
+      "path": "iptables/ebtables.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8848fb97f5ec1aa887b836cf412d88eaabe312b6/main/iptables/ebtables.initd",
+      "sha256": "87302150dcd7ebad4e482816b13dbc108dfd5e7b0b948241db48eb5323e2bd2c",
+      "bytes": 2318
+    },
+    {
+      "path": "iptables/ip6tables.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8848fb97f5ec1aa887b836cf412d88eaabe312b6/main/iptables/ip6tables.confd",
+      "sha256": "31ef5d759c64afd0ecbcb56b3982ed2bdb5ed9c8553c628c13d4a3b5687118a3",
+      "bytes": 356
+    },
+    {
+      "path": "iptables/iptables-1.8.13.tar.xz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/iptables-1.8.13.tar.xz",
+      "sha256": "1afcd33da9e8f913ace6a2126788162e207e26f5d5e29c6573c0e581ffc58b99",
+      "bytes": 652632,
+      "sha512": "3aefd76ca60d00f46ba4d6f39cbcfdc60517d03b6714da25dcd67542f6f4eea8d82c4855bdd9124efe18b769f41951772b8340a6eda75b85f8dd52b2289b145b"
+    },
+    {
+      "path": "iptables/iptables.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8848fb97f5ec1aa887b836cf412d88eaabe312b6/main/iptables/iptables.confd",
+      "sha256": "421acbcd310f9c51e20e22e59af9452b1ba5d0db33e8960eba0095271060c3db",
+      "bytes": 350
+    },
+    {
+      "path": "iptables/iptables.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8848fb97f5ec1aa887b836cf412d88eaabe312b6/main/iptables/iptables.initd",
+      "sha256": "48803a5a092ca1ee48ac9d208aaa38a742f1db21e31f4d7f18ac2298906207e7",
+      "bytes": 3864
+    },
+    {
+      "path": "iptables/iptables.post-upgrade",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8848fb97f5ec1aa887b836cf412d88eaabe312b6/main/iptables/iptables.post-upgrade",
+      "sha256": "0f3a07d5ea94a6d7add9bd0d6b556decf2592ba5c981902bc2b725a8905799cf",
+      "bytes": 755
+    },
+    {
+      "path": "iptables/use-sh-iptables-apply.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8848fb97f5ec1aa887b836cf412d88eaabe312b6/main/iptables/use-sh-iptables-apply.patch",
+      "sha256": "f77002b25433d98a4299c0bdfa502c0775fce4b9403f14c639f725c08ec34b96",
+      "bytes": 810
+    },
+    {
+      "path": "libcap/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/0c35848136c4c16a1b1672cb812efa88fffef1c2/main/libcap/APKBUILD",
+      "sha256": "cd8d61fc19aefcbf850b12053729c7085a8116c66a914708be7b3dcf28eba7fa",
+      "bytes": 1732
+    },
+    {
+      "path": "libcap/libcap-2.78.tar.xz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/libcap-2.78.tar.xz",
+      "sha256": "0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11",
+      "bytes": 201040,
+      "sha512": "a156a8708dd59f13400f701f4e1ddc81f915fe4e7b32f93a328f7d6f030b7a004fb985fa9ac60812dfffeb8ad860d2e1f59895485497350250efd9378682626b"
+    },
+    {
+      "path": "libffi/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/2c2a7bb4a8b16066834e90402567b2c19403a790/main/libffi/APKBUILD",
+      "sha256": "7dcba5b144b4882426dbd4fcacf10c09d19e3c4347cdd8faa7c1946912b55c1f",
+      "bytes": 1053
+    },
+    {
+      "path": "libffi/fix-tests-fortify.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/2c2a7bb4a8b16066834e90402567b2c19403a790/main/libffi/fix-tests-fortify.patch",
+      "sha256": "3b4481a269c79b8e8d89bb5b4c85db622691680d7230361e37f1ee842bbcbe8f",
+      "bytes": 783
+    },
+    {
+      "path": "libffi/libffi-3.5.2.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/libffi-3.5.2.tar.gz",
+      "sha256": "f3a3082a23b37c293a4fcd1053147b371f2ff91fa7ea1b2a52e335676bac82dc",
+      "bytes": 1423124,
+      "sha512": "76974a84e3aee6bbd646a6da2e641825ae0b791ca6efdc479b2d4cbcd3ad607df59cffcf5031ad5bd30822961a8c6de164ac8ae379d1804acd388b1975cdbf4d"
+    },
+    {
+      "path": "libmnl/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/fc95c59998285564fbcb0bfb2443898c62e10171/main/libmnl/APKBUILD",
+      "sha256": "12057e9f88b2cafed69dfa1f2581dd640027eec5dbd7e722a64081c72ec431e5",
+      "bytes": 1054
+    },
+    {
+      "path": "libmnl/libmnl-1.0.5.tar.bz2",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/libmnl-1.0.5.tar.bz2",
+      "sha256": "274b9b919ef3152bfb3da3a13c950dd60d6e2bcd54230ffeca298d03b40d0525",
+      "bytes": 314791,
+      "sha512": "16fa48e74c9da7724a85c655dfb0abd8369392627934639d65de951543e1447ac3e048d231248f1ce8861443c2ef62654a85a81feeedbbffaf2e5744f6cf4c9f"
+    },
+    {
+      "path": "libmnl/musl-fix-headers.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/fc95c59998285564fbcb0bfb2443898c62e10171/main/libmnl/musl-fix-headers.patch",
+      "sha256": "9e66c74e9ef839d6daa2e56697c5e9620e25714a8511ed43763e010b4963c4e2",
+      "bytes": 377
+    },
+    {
+      "path": "libnftnl/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/80fae26950fd406b1645cfa15aa6eba0b850ecef/main/libnftnl/APKBUILD",
+      "sha256": "f4bc04181278e42afb7628b082f4573fac5507b1428397d6ecbdc1c7c9ff0462",
+      "bytes": 1105
+    },
+    {
+      "path": "libnftnl/libnftnl-1.3.1.tar.xz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/libnftnl-1.3.1.tar.xz",
+      "sha256": "607da28dba66fbdeccf8ef1395dded9077e8d19f2995f9a4d45a9c2f0bcffba8",
+      "bytes": 349096,
+      "sha512": "a4e689b003cc2ae2ecf203335265f337d6de7a50af5410d649a567535c109d08ee9dbae9e8572b1af8c67f09ea27877ca059e04ed3b1c12183ef7b4185bdd10f"
+    },
+    {
+      "path": "musl/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "sha256": "b2067680c66af9eb9f4fdc1fa5d9337a9fd62bdab2c437b416aa97d79eb884ee",
+      "bytes": 896
+    },
+    {
+      "path": "musl/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/APKBUILD",
+      "sha256": "22c5adb3f3b68ab84e5ff7d20df68447063d1ecb5c7b39afd5a04a1dfd444a35",
+      "bytes": 6495
+    },
+    {
+      "path": "musl/CVE-2026-107891.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/CVE-2026-107891.patch",
+      "sha256": "0cf0090ab433e8f9ed08ae03a0c93aff557c1d3e347260f62a61a10281f5333b",
+      "bytes": 5943
+    },
+    {
+      "path": "musl/CVE-2026-40200.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/CVE-2026-40200.patch",
+      "sha256": "1ee29f64f9ca8e8ad7c349779d661ff6b52126a27575d3586981357a52c406fb",
+      "bytes": 5594
+    },
+    {
+      "path": "musl/CVE-2026-6042.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/CVE-2026-6042.patch",
+      "sha256": "1d0be2e72b9d5bd16546b923aa8af861d271322f01644716a81823bec4065c99",
+      "bytes": 7506
+    },
+    {
+      "path": "musl/__stack_chk_fail_local.c",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/__stack_chk_fail_local.c",
+      "sha256": "299a7d75a09de3e2e11e7fb4acc3182e4a14e868093d2f30938fce9bfcff13da",
+      "bytes": 133
+    },
+    {
+      "path": "musl/fix-loongarch64-zero-len-extcontext.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/fix-loongarch64-zero-len-extcontext.patch",
+      "sha256": "92c8e965798ed516c15cb2a4e7c4ac45ec1eb68b6abff16c73adff2a3bae1b14",
+      "bytes": 738
+    },
+    {
+      "path": "musl/getconf.c",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/getconf.c",
+      "sha256": "d87d0cbb3690ae2c5d8cc218349fd8278b93855dd625deaf7ae50e320aad247c",
+      "bytes": 11614
+    },
+    {
+      "path": "musl/getent.c",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/getent.c",
+      "sha256": "a6171c2db641cdd99c164169d3c5c6ca323617483cedec4cbbe3eb39c5834df0",
+      "bytes": 11656
+    },
+    {
+      "path": "musl/handle-aux-at_base.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/handle-aux-at_base.patch",
+      "sha256": "2a65e03b94217063d72fe998e5fb2e25cd01716078a3ba1b0ab574ab205111e6",
+      "bytes": 1214
+    },
+    {
+      "path": "musl/iconv.c",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/iconv.c",
+      "sha256": "f79a2930a2e5bb0624321589edf8b889d1e9b603e01e6b7ae214616605b3fdd7",
+      "bytes": 2577
+    },
+    {
+      "path": "musl/ldconfig",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl/ldconfig",
+      "sha256": "7065021e04a5060957b5c6907af671a7028230d91927fb0c25892cadd9312b7c",
+      "bytes": 393
+    },
+    {
+      "path": "musl/musl-1.2.6.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/musl-1.2.6.tar.gz",
+      "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a",
+      "bytes": 1082499,
+      "sha512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c"
+    },
+    {
+      "path": "ncurses/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/2cee8a7328d061418336ad327b512d96bcd7bc5e/main/ncurses/APKBUILD",
+      "sha256": "9801a0e262437b470ddfd6c35e55c231a79b6903262fe68df8a547845d095d6a",
+      "bytes": 4624
+    },
+    {
+      "path": "ncurses/cleanup-pkgconfig-ldflags.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/2cee8a7328d061418336ad327b512d96bcd7bc5e/main/ncurses/cleanup-pkgconfig-ldflags.patch",
+      "sha256": "c19b803b176a950935893aaa78e6330044ad4e953c2061ecc884857a0cd8b8a8",
+      "bytes": 1025
+    },
+    {
+      "path": "ncurses/ncurses-6.6-20260516.tgz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/ncurses-6.6-20260516.tgz",
+      "sha256": "933438009f594f54656c53c7bc347a7e0ff21881700fc3db811086f7a3fd3b60",
+      "bytes": 3803559,
+      "sha512": "20ffc27f3266b078b410f712422db00d77f5fd497e398b7be252fd207ab70ebd72a2bdf8fd6c94e2a9e41bd2b64d1c6502240c0b8423c99add073bd1226f5859"
+    },
+    {
+      "path": "openssl/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/cfb6d6707229d0229667025f983ba271d3c02bec/main/openssl/APKBUILD",
+      "sha256": "1d8a6a569287a2b528721af4efcd1f7fb692cf445a8c35c7562e14774adb3b19",
+      "bytes": 7624
+    },
+    {
+      "path": "openssl/auxv.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/cfb6d6707229d0229667025f983ba271d3c02bec/main/openssl/auxv.patch",
+      "sha256": "0b3a36c0f1b3d8e0adcf02c251374ce4d2578b0c9f4b88207bf85c5c1b58c7d8",
+      "bytes": 2013
+    },
+    {
+      "path": "openssl/openssl-3.5.10.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/openssl-3.5.10.tar.gz",
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+      "bytes": 53337293,
+      "sha512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd"
+    },
+    {
+      "path": "openssl/openssl-fips.post-install",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/cfb6d6707229d0229667025f983ba271d3c02bec/main/openssl/openssl-fips.post-install",
+      "sha256": "441311401af66e9f1b4b38730827ade609669196f91c56b82351a7226b903755",
+      "bytes": 231
+    },
+    {
+      "path": "pax-utils/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/c61801eeacb3ffcd9c2025b09e402153bb93fb39/main/pax-utils/APKBUILD",
+      "sha256": "f33df75f467601dcd73038b4e15029de60338a5f3f7d9a37574475a723b07c20",
+      "bytes": 1568
+    },
+    {
+      "path": "pax-utils/pax-utils-1.3.9.tar.xz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/pax-utils-1.3.9.tar.xz",
+      "sha256": "7409f246b3c59b3e2d459d2232a6f7374469637ae6cf616c115b8d5830cab840",
+      "bytes": 123560,
+      "sha512": "96caf7f2087bedc7949db828d966835f7d691e29ef8177dee00605c10d433d4c5b5770a3d7f2e25e3c0218f5b9a6c6967669a3dea18cf138d6f0111d2bb5288b"
+    },
+    {
+      "path": "readline/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/a854c03acdac188901fb012f7acbee70a36e8041/main/readline/APKBUILD",
+      "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+      "bytes": 2415
+    },
+    {
+      "path": "readline/fix-ncurses-underlinking.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/a854c03acdac188901fb012f7acbee70a36e8041/main/readline/fix-ncurses-underlinking.patch",
+      "sha256": "4f004abcc9193aea80b4415918120e9dd830c2de99c91bc6a8fd829213df1af0",
+      "bytes": 300
+    },
+    {
+      "path": "readline/inputrc",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/a854c03acdac188901fb012f7acbee70a36e8041/main/readline/inputrc",
+      "sha256": "1372f6d69c3638d63724c6daecf339c82bb9520a77ead2d497cb66e7114e62bb",
+      "bytes": 1748
+    },
+    {
+      "path": "readline/readline-8.3.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/readline-8.3.tar.gz",
+      "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+      "bytes": 3419642,
+      "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+    },
+    {
+      "path": "readline/readline83-001.patch",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/readline83-001.patch",
+      "sha256": "21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de",
+      "bytes": 1846,
+      "sha512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89"
+    },
+    {
+      "path": "readline/readline83-002.patch",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/readline83-002.patch",
+      "sha256": "e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472",
+      "bytes": 1613,
+      "sha512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d"
+    },
+    {
+      "path": "readline/readline83-003.patch",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/readline83-003.patch",
+      "sha256": "72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29",
+      "bytes": 2284,
+      "sha512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd"
+    },
+    {
+      "path": "sqlite/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/a9c3ba8b9129ec0f294d0a9bf538c2f1632bb016/main/sqlite/APKBUILD",
+      "sha256": "8e0cdc5e9d36fa52760c2b89b538e0125552ee0b53451a0712c33b7dcdd609dd",
+      "bytes": 2972
+    },
+    {
+      "path": "sqlite/sqlite-autoconf-3530400.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/sqlite-autoconf-3530400.tar.gz",
+      "sha256": "0e9483900e92cd5de8fd48d16bf9200145a61f7fd5be542a5ac81d8a9516eb9c",
+      "bytes": 3283177,
+      "sha512": "c24374e9393a943157f533f96e89e6c5743e5f5aad169d8393cff3088ca5ccbe5cc0561681ace49c349d0fe402298ee2624d319f422967247ce0792e3b3aa01e"
+    },
+    {
+      "path": "sqlite/sqlite-src-3530400.zip",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/sqlite-src-3530400.zip",
+      "sha256": "d18fa15aec74d8c17e1463f861095adc01b5ad190256acb4f91d22f0368d232b",
+      "bytes": 14557315,
+      "sha512": "4530f39a68e4e32460fc2656bc3ad9d8d73394390cb5c6668ff0755cb50d39219035677994d65078ad45ad126256c8c4e6a91afc5fcbc321883c805b11e7754e"
+    },
+    {
+      "path": "tzdata/0001-posixtz-ensure-the-file-offset-we-pass-to-lseek-is-o.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/63faba7f731ad47f4cd60d3ff34ff1aadd49c091/main/tzdata/0001-posixtz-ensure-the-file-offset-we-pass-to-lseek-is-o.patch",
+      "sha256": "c5f840eb16cb7f59cdc516b4c5f36cb8e1d8d3499d766ea38a8679f7ad45da51",
+      "bytes": 810
+    },
+    {
+      "path": "tzdata/0002-fix-implicit-declaration-warnings-by-including-strin.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/63faba7f731ad47f4cd60d3ff34ff1aadd49c091/main/tzdata/0002-fix-implicit-declaration-warnings-by-including-strin.patch",
+      "sha256": "a5e4036f9a46a89c6b7db7ce2bbfbc06dcc98c43635e18cab162e795e8880b20",
+      "bytes": 699
+    },
+    {
+      "path": "tzdata/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/63faba7f731ad47f4cd60d3ff34ff1aadd49c091/main/tzdata/APKBUILD",
+      "sha256": "870a4f9a463ca5f4ac848784d358007656ca8ca80e8ec8b623556c17ec5e83cf",
+      "bytes": 2933
+    },
+    {
+      "path": "tzdata/posixtz-0.5.tar.xz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/posixtz-0.5.tar.xz",
+      "sha256": "e0a79e0922be2da686a1888d79cd253baaf81c2f30b4378fbbcf9ff9d632aab5",
+      "bytes": 3976,
+      "sha512": "68dbaab9f4aef166ac2f2d40b49366527b840bebe17a47599fe38345835e4adb8a767910745ece9c384b57af815a871243c3e261a29f41d71f8054df3061b3fd"
+    },
+    {
+      "path": "tzdata/tzcode2026f.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/tzcode2026f.tar.gz",
+      "sha256": "5a18da01393679ef2559214dc687563f7f3d05691f6f58b7fbc0166f3e796cd6",
+      "bytes": 329832,
+      "sha512": "eefcea60c37857214e1eba768d1bbd096de2a8f5afc9a776555552922cc174b32892d7442097b699b77efcba4d85649ed7d13e752ffdbcaad1050749c6c7b5aa"
+    },
+    {
+      "path": "tzdata/tzdata2026f.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/tzdata2026f.tar.gz",
+      "sha256": "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d",
+      "bytes": 483310,
+      "sha512": "26189803c8b3e903dcc467404e2feefb7d190cb1870249a23577ce31e9dcbf187e4704e0b45c8d1366d1c501bb5b53a2e80f8e2828b2163be15e532f6acab52d"
+    },
+    {
+      "path": "util-linux/0001-libblkid-minix-don-t-detect-erofs-images-as-minix.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/0001-libblkid-minix-don-t-detect-erofs-images-as-minix.patch",
+      "sha256": "ef2f71793fd76ce3500ea8df37ada9d0b70958502a24173600667064bd0f7c7b",
+      "bytes": 2001
+    },
+    {
+      "path": "util-linux/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/APKBUILD",
+      "sha256": "5347f9d386c8684e7f5cc160ae8595c5c3d3cfedcfdc758f5e022a46e560b944",
+      "bytes": 11509
+    },
+    {
+      "path": "util-linux/CVE-2026-78408.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/CVE-2026-78408.patch",
+      "sha256": "bd5b45db9dbfb340622250e92a9f35dbfd9a3574045c4e89e3d034e2391f7697",
+      "bytes": 2975
+    },
+    {
+      "path": "util-linux/PATCH-test_enosys-Handle-musl-libc-error-strings.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/PATCH-test_enosys-Handle-musl-libc-error-strings.patch",
+      "sha256": "062b4ce8fb648f1a1394a21e5183c538711f701ac39bb12e8617194bf2bf722a",
+      "bytes": 2201
+    },
+    {
+      "path": "util-linux/fix-login.c.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/fix-login.c.patch",
+      "sha256": "e59c771511890f74e2fcd2de8c716fdc0e2d538f6a3dda1a9d54439e57185cda",
+      "bytes": 373
+    },
+    {
+      "path": "util-linux/fix-nsenter.c.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/fix-nsenter.c.patch",
+      "sha256": "2de9f2ab0cde675ff79e260749a703e0da2372d256d68e2fa346833d2468c848",
+      "bytes": 416
+    },
+    {
+      "path": "util-linux/libmount-include.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/libmount-include.patch",
+      "sha256": "8eb0b8970bdc6de9f924264444d07f93c500a9f1f602784056928229ec541461",
+      "bytes": 1375
+    },
+    {
+      "path": "util-linux/rfkill.confd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/rfkill.confd",
+      "sha256": "d34e754f2ea29b6377a06ca1d4c31a85767f08995b9bbe777b85c023c88d3343",
+      "bytes": 321
+    },
+    {
+      "path": "util-linux/rfkill.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/rfkill.initd",
+      "sha256": "59637f63f66df13539d651166c33a9122c6de93ef0f102da471e97bdaff4fb04",
+      "bytes": 898
+    },
+    {
+      "path": "util-linux/su-l.pamd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/su-l.pamd",
+      "sha256": "e498158ef3a93838eaf24e7c6672178fa2e0f8602de799bfc18807fd729bc855",
+      "bytes": 202
+    },
+    {
+      "path": "util-linux/ttydefaults.h",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/ttydefaults.h",
+      "sha256": "46faf1198bd884d12c5d45019a5fec8dfdefeae6721d8c9f3da89921acdb2a6d",
+      "bytes": 965
+    },
+    {
+      "path": "util-linux/util-linux-2.42.3.tar.xz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/util-linux-2.42.3.tar.xz",
+      "sha256": "66ac7c0e725278eb2b039e3104f2c91119341d941b41bac7a285c695f940bd57",
+      "bytes": 10716216,
+      "sha512": "2a307943d4fbb34ac02131e10ff7260f181dd706b21e68a891d25d6eb30476a612bcc19b674bb2256283c9c716146e0d79909f37324efc9aa9d45a44e0d58988"
+    },
+    {
+      "path": "util-linux/util-linux-misc.post-upgrade",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/util-linux-misc.post-upgrade",
+      "sha256": "ca26b40f191f935ab7bd9cf31bb1e521cbd7e7a8e5ece9f88986d2e067e042cd",
+      "bytes": 267
+    },
+    {
+      "path": "util-linux/utmps.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux/utmps.patch",
+      "sha256": "127c8a4bf9613bed2cec361a5e7f2d77db560a561d771f47e27c008c8eb2d722",
+      "bytes": 690
+    },
+    {
+      "path": "wireguard-tools/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/555c1f4b3dc44865eb35168a590e69f0c7a33e76/main/wireguard-tools/APKBUILD",
+      "sha256": "ed8e6a6e300a001ea03cc928506a21bc6773021d858c53e30e4b8652979595bb",
+      "bytes": 2078
+    },
+    {
+      "path": "wireguard-tools/wg-quick-different-sudo.patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/555c1f4b3dc44865eb35168a590e69f0c7a33e76/main/wireguard-tools/wg-quick-different-sudo.patch",
+      "sha256": "d358d3a1f9f419c849b74e92ecf95fa4b4528a95ff1f8d4c7de2c12cc9347d71",
+      "bytes": 804
+    },
+    {
+      "path": "wireguard-tools/wg-quick.initd",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/555c1f4b3dc44865eb35168a590e69f0c7a33e76/main/wireguard-tools/wg-quick.initd",
+      "sha256": "2e4c592d0eb7b35d1e21faf6d67f229f3309bc091269645e90ea0b51e0510f7f",
+      "bytes": 1097
+    },
+    {
+      "path": "wireguard-tools/wireguard-tools-1.0.20260223.tar.xz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/wireguard-tools-1.0.20260223.tar.xz",
+      "sha256": "af459827b80bfd31b83b08077f4b5843acb7d18ad9a33a2ef532d3090f291fbf",
+      "bytes": 100472,
+      "sha512": "ab56199345fdc385e62e414ec200c10777c985fb2bde767f9c76e049f47bc6d2ae83ed12d60dc1ebe0e66f22f7a7e554c13ab13837fb8cb2fbd5481149b07654"
+    },
+    {
+      "path": "wireguard-tools/wireguard-tools-openrc.post-install",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/555c1f4b3dc44865eb35168a590e69f0c7a33e76/main/wireguard-tools/wireguard-tools-openrc.post-install",
+      "sha256": "58adde6068929761f7beb065c1b39bc5d2efe86b087e01f24dc4429d0e134475",
+      "bytes": 264
+    },
+    {
+      "path": "xz/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/0c088d609f9fe69eedd6b4c7f4b99cdad847c20a/main/xz/APKBUILD",
+      "sha256": "e66901db8f5fe99356c3ccda131290c2639a940238c998fec2ce30d7c06982c3",
+      "bytes": 1571
+    },
+    {
+      "path": "xz/xz-5.8.4.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/xz-5.8.4.tar.gz",
+      "sha256": "b6b34c52e672e810d339db14e0c10b5b6f5f67a30d8d05cdac5d8cb4d82f78d5",
+      "bytes": 1670561,
+      "sha512": "6a0e9c3b05f9c20255c5e35c06fdcd44b9e201f4ed566d1dec052b6cfda6cdfb42f73ffd258eaad2d8b7737c66b78ae353aebd44502e24a3d89d8765d698dcae"
+    },
+    {
+      "path": "zlib/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/bdf501c870a92a05c097857401f69c48c4810384/main/zlib/APKBUILD",
+      "sha256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b",
+      "bytes": 989
+    },
+    {
+      "path": "zlib/zlib-1.4.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/zlib-1.4.tar.gz",
+      "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+      "bytes": 1507140,
+      "sha512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859"
+    },
+    {
+      "path": "zstd/APKBUILD",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8875de0237da8c118a74218f07ab60adf722e419/main/zstd/APKBUILD",
+      "sha256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4",
+      "bytes": 2820
+    },
+    {
+      "path": "zstd/fix-32bit-multithread-tests_patch",
+      "url": "https://raw.githubusercontent.com/alpinelinux/aports/8875de0237da8c118a74218f07ab60adf722e419/main/zstd/fix-32bit-multithread-tests_patch",
+      "sha256": "8811df81d040f18c4e38622932327804e2268890d47ff7d95dc365a21dcde54c",
+      "bytes": 658
+    },
+    {
+      "path": "zstd/zstd-1.6.0.tar.gz",
+      "url": "https://distfiles.alpinelinux.org/distfiles/v3.24/zstd-1.6.0.tar.gz",
+      "sha256": "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e",
+      "bytes": 2583537,
+      "sha512": "da2c039eae103c6c4d1be89601af5a097b46d1598d4b749fe10903b78c5eb797c820869eaa2ef4f4694e70d5f01a44621cd2a0a12050ef69b3e0e4b7e3fcc309"
+    }
+  ]
+}

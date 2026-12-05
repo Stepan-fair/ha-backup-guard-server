@@ -1,0 +1,46 @@
+name: backup-guard
+services:
+  receiver:
+    image: "ghcr.io/stepan-fair/ha-backup-guard@sha256:${GUARD_IMAGE:?Supply the verified 64-character registry digest}"
+    platform: linux/amd64
+    entrypoint: ["python3", "-m", "guardlib"]
+    environment:
+      GUARD_ROLE: receiver
+    init: false
+    read_only: true
+    restart: "no"
+    stdin_open: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - SYS_CHROOT
+      - CHOWN
+      - SETUID
+      - SETGID
+      - SETPCAP
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 2.0
+    pids_limit: 64
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777
+    volumes:
+      - type: bind
+        source: "${GUARD_DATA_DIR:?Supply the existing absolute HDD directory}"
+        target: /data
+        bind:
+          create_host_path: false
+          propagation: rprivate
+      - type: bind
+        source: /run/udev
+        target: /run/udev
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - target: 22000
+        published: "22000"
+        protocol: tcp
+        host_ip: "${GUARD_BIND_IP:?Supply a private backup interface address}"

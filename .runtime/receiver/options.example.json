@@ -1,0 +1,19 @@
+{
+  "source_id": "source-a",
+  "receiver_id": "archive-a",
+  "pair_id": "",
+  "instance_sha256": "",
+  "volume_uuid": "",
+  "local_public_key": "",
+  "peer_public_key": "",
+  "local_device_id": "",
+  "peer_device_id": "",
+  "peer_address": "",
+  "max_backup_bytes": 100000000000,
+  "source_reserve_bytes": 3000000000,
+  "budget_bytes": 1000000000000,
+  "enable_creation": false,
+  "enable_pruning": false,
+  "role": "receiver",
+  "source_epoch": ""
+}

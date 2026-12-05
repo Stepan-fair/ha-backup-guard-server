@@ -1,0 +1,69 @@
+{
+  "version": "0.3.0-rc.1",
+  "description": "Encrypted Home Assistant backup delivery and verified retention",
+  "url": "https://github.com/Stepan-fair/ha-backup-guard",
+  "arch": [
+    "amd64"
+  ],
+  "homeassistant": "2026.12.0",
+  "stage": "experimental",
+  "startup": "application",
+  "boot": "auto",
+  "init": false,
+  "image": "ghcr.io/stepan-fair/ha-backup-guard",
+  "ingress": true,
+  "ingress_port": 8099,
+  "panel_admin": true,
+  "panel_icon": "mdi:shield-check",
+  "watchdog": "http://[HOST]:8099/health",
+  "options": {},
+  "schema": {},
+  "privileged": [
+    "NET_ADMIN"
+  ],
+  "host_network": false,
+  "host_pid": false,
+  "host_dbus": false,
+  "docker_api": false,
+  "hassio_api": true,
+  "backup": "hot",
+  "backup_exclude": [
+    "native",
+    "private",
+    "transport",
+    "vault",
+    "staging.img",
+    "provision.json",
+    "acceptance.json",
+    ".backup-guard-source.json",
+    "*.log",
+    "*.tmp",
+    "*.partial"
+  ],
+  "ulimits": {
+    "nofile": 4096,
+    "nproc": 256
+  },
+  "name": "Backup Guard Server",
+  "slug": "backup_guard_server",
+  "environment": {
+    "GUARD_ROLE": "server"
+  },
+  "map": [
+    {
+      "type": "share",
+      "read_only": false
+    }
+  ],
+  "hassio_role": "default",
+  "homeassistant_api": false,
+  "udev": true,
+  "ports": {
+    "22000/tcp": null,
+    "51820/udp": null
+  },
+  "ports_description": {
+    "22000/tcp": "Direct TLS transfer only; disabled in WireGuard mode",
+    "51820/udp": "WireGuard transfer only; disabled in direct mode"
+  }
+}

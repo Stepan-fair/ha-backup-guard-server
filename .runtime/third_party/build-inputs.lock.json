@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "file": "busybox-binsh-1.37.0-r32.apk",
+      "sha256": "d07c503fd58968b3246c37a03084f053e58aaa81e7317a89983e603e93c30b8b",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/busybox-binsh-1.37.0-r32.apk"
+    },
+    {
+      "file": "busybox-1.37.0-r32.apk",
+      "sha256": "5aa726009dd00e4b0f07cc78b8ed7310c02dd628e2cc093cd8d2af577538b88b",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/busybox-1.37.0-r32.apk"
+    },
+    {
+      "file": "musl-1.2.6-r3.apk",
+      "sha256": "e142255d0fa397f14318996bc10378093dcc069dc3dd1b6818c8f28a789c21da",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/musl-1.2.6-r3.apk"
+    },
+    {
+      "file": "iptables-1.8.13-r0.apk",
+      "sha256": "af3aaf9303c829ccee795725965ee6894816a98f9afa62b5dd52b25e6e62e8f0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/iptables-1.8.13-r0.apk"
+    },
+    {
+      "file": "libxtables-1.8.13-r0.apk",
+      "sha256": "4b5c981a77af40f965debe18f06c0c20268956f141a1bfc1c8ff6a406d914465",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libxtables-1.8.13-r0.apk"
+    },
+    {
+      "file": "libnftnl-1.3.1-r0.apk",
+      "sha256": "2f4cf35959fde00fdba0dd35ef12a6739739b504e8319c97e30bd4834f98d924",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libnftnl-1.3.1-r0.apk"
+    },
+    {
+      "file": "libmnl-1.0.5-r2.apk",
+      "sha256": "3693162ff7c27998dbbb2da1c4bd9072079cd55af1fa3d6d2ade51d276e20157",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libmnl-1.0.5-r2.apk"
+    },
+    {
+      "file": "iproute2-minimal-7.0.0-r0.apk",
+      "sha256": "7a40bb386c19e7945e09683402adf2e30b15ce0003267376aa758280ce96dc27",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/iproute2-minimal-7.0.0-r0.apk"
+    },
+    {
+      "file": "libelf-0.195-r0.apk",
+      "sha256": "78c5a1993342ab1bdcdce30639fd0937e8000f6d0d85cea171f573d31decd036",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libelf-0.195-r0.apk"
+    },
+    {
+      "file": "zstd-libs-1.6.0-r1.apk",
+      "sha256": "69243fd7b0633f20fee47ccf566ecfe2802a7a9d18700f10abc54aa8060774ab",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zstd-libs-1.6.0-r1.apk"
+    },
+    {
+      "file": "zlib-1.4-r0.apk",
+      "sha256": "7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zlib-1.4-r0.apk"
+    },
+    {
+      "file": "libcap2-2.78-r0.apk",
+      "sha256": "42886a7b4bcde26347c712925c8dc7db202b6029ef9b8c7ee81577ab7bdd8fad",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libcap2-2.78-r0.apk"
+    },
+    {
+      "file": "wireguard-tools-wg-1.0.20260223-r0.apk",
+      "sha256": "7018fb5f9ba9e029416d05a3530c8b43a2c63694942d59f083a79e2766027a15",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/wireguard-tools-wg-1.0.20260223-r0.apk"
+    },
+    {
+      "file": "libcrypto3-3.5.10-r0.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libcrypto3-3.5.10-r0.apk",
+      "sha256": "4d83ddbbfb98473a7a203abcef0388a1ded210d9e08d9605cc3efb1f5904c817"
+    },
+    {
+      "file": "libssl3-3.5.10-r0.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libssl3-3.5.10-r0.apk",
+      "sha256": "f854b75592662f5cf4057386deda2af70b88cf24c688ab516c45bb08039534a4"
+    },
+    {
+      "file": "tzdata-2026f-r0.apk",
+      "sha256": "f41a4a5913372a3694f157825f5133fe32743e679ed8476f258c984e13113602",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/tzdata-2026f-r0.apk"
+    },
+    {
+      "file": "cffi-2.1.1-cp314-cp314-musllinux_1_2_x86_64.whl",
+      "sha256": "5c58fe613dc5e5336357eff555824a314d8e43282600435c8d1cb6a7a2fedd13",
+      "url": "https://files.pythonhosted.org/packages/81/10/5dc0e7bdd18e22107054288283380fc97a06ae3f1656a106908d666a3c88/cffi-2.1.1-cp314-cp314-musllinux_1_2_x86_64.whl"
+    },
+    {
+      "file": "cryptography-51.0.1-cp311-abi3-musllinux_1_2_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6b/c5/63bf655223cb217d1d2c7f19b522a40a08d4b0a9a1f5654d1e6b731b47d3/cryptography-51.0.1-cp311-abi3-musllinux_1_2_x86_64.whl",
+      "sha256": "cd58d026106a02004e3ddb0e4c117ae6dcd84efb2db406d5732e6410580d5dc9"
+    },
+    {
+      "file": "pycparser-3.12-py3-none-any.whl",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl"
+    },
+    {
+      "file": "websocket_client-1.9.2-py3-none-any.whl",
+      "sha256": "e1a673830a9c7bfa47b1cd3d5e4178f4c9651d80a4eab02c9c23a1c3ec6250ce",
+      "url": "https://files.pythonhosted.org/packages/d5/d2/cc4dc1271e464942db7ee278baae2daa99ee77cb2af744025c04da585a3e/websocket_client-1.9.2-py3-none-any.whl"
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "path": "apk-tools/apk-tools-v3.0.9/LICENSE",
+    "source": "apk-tools/apk-tools-v3.0.9.tar.gz",
+    "member": "apk-tools-v3.0.9/LICENSE",
+    "sha256": "b3c87315aae4c9f276c37168f2655dd8bd990544d7a0bbfb929664155c7ab257"
+  },
+  {
+    "path": "busybox/busybox-1.37.0/LICENSE",
+    "source": "busybox/busybox-1.37.0.tar.bz2",
+    "member": "busybox-1.37.0/LICENSE",
+    "sha256": "bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548"
+  },
+  {
+    "path": "bzip2/bzip2-1.0.8/LICENSE",
+    "source": "bzip2/bzip2-1.0.8.tar.gz",
+    "member": "bzip2-1.0.8/LICENSE",
+    "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3"
+  },
+  {
+    "path": "elfutils/elfutils-0.195/doc/COPYING-GFDL",
+    "source": "elfutils/elfutils-0.195.tar.bz2",
+    "member": "elfutils-0.195/doc/COPYING-GFDL",
+    "sha256": "62b0aef0fcad4d041e9de52278b2dcbbf999fe0650fa162f37a25cfd969cf4dd"
+  },
+  {
+    "path": "elfutils/elfutils-0.195/COPYING-LGPLV3",
+    "source": "elfutils/elfutils-0.195.tar.bz2",
+    "member": "elfutils-0.195/COPYING-LGPLV3",
+    "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+  },
+  {
+    "path": "elfutils/elfutils-0.195/COPYING-GPLV2",
+    "source": "elfutils/elfutils-0.195.tar.bz2",
+    "member": "elfutils-0.195/COPYING-GPLV2",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  {
+    "path": "elfutils/elfutils-0.195/COPYING",
+    "source": "elfutils/elfutils-0.195.tar.bz2",
+    "member": "elfutils-0.195/COPYING",
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  {
+    "path": "gdbm/gdbm-1.26/COPYING",
+    "source": "gdbm/gdbm-1.26.tar.gz",
+    "member": "gdbm-1.26/COPYING",
+    "sha256": "690d762f2e8e149ab1e2d6a409a3853b6151a2533b2382fae549a176d6bedecf"
+  },
+  {
+    "path": "iproute2/iproute2-v7.0.0/COPYING",
+    "source": "iproute2/iproute2-v7.0.0.tar.xz",
+    "member": "iproute2-v7.0.0/COPYING",
+    "sha256": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4"
+  },
+  {
+    "path": "iptables/iptables-1.8.13/COPYING",
+    "source": "iptables/iptables-1.8.13.tar.xz",
+    "member": "iptables-1.8.13/COPYING",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  {
+    "path": "libcap/libcap-2.78/cap/License",
+    "source": "libcap/libcap-2.78.tar.xz",
+    "member": "libcap-2.78/cap/License",
+    "sha256": "18eb30b662ed0abeef6ad6ded90a99b30332418d2f71e63dcb4646bbb23b9acc"
+  },
+  {
+    "path": "libcap/libcap-2.78/License",
+    "source": "libcap/libcap-2.78.tar.xz",
+    "member": "libcap-2.78/License",
+    "sha256": "68467e731f4744bd6e0bb69e8df9c3a994e09cd6b203d0c41327ac6d079c581d"
+  },
+  {
+    "path": "libcap/libcap-2.78/pam_cap/License",
+    "source": "libcap/libcap-2.78.tar.xz",
+    "member": "libcap-2.78/pam_cap/License",
+    "sha256": "018163f725c6a553035d5e475fe2449966a94413b57ce6c1dceec0c8d3ab2bc3"
+  },
+  {
+    "path": "libcap/libcap-2.78/psx/License",
+    "source": "libcap/libcap-2.78.tar.xz",
+    "member": "libcap-2.78/psx/License",
+    "sha256": "279fa656c62857d42952b86a0789b98669ca1cb4b324a8d9e91397c174af4c14"
+  },
+  {
+    "path": "libffi/libffi-3.5.2/LICENSE",
+    "source": "libffi/libffi-3.5.2.tar.gz",
+    "member": "libffi-3.5.2/LICENSE",
+    "sha256": "d5699fa516968e3a1550e6c902b7441c78856f2603d61bedd0b0662a26655366"
+  },
+  {
+    "path": "libffi/libffi-3.5.2/LICENSE-BUILDTOOLS",
+    "source": "libffi/libffi-3.5.2.tar.gz",
+    "member": "libffi-3.5.2/LICENSE-BUILDTOOLS",
+    "sha256": "e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94"
+  },
+  {
+    "path": "libmnl/libmnl-1.0.5/COPYING",
+    "source": "libmnl/libmnl-1.0.5.tar.bz2",
+    "member": "libmnl-1.0.5/COPYING",
+    "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+  },
+  {
+    "path": "libnftnl/libnftnl-1.3.1/COPYING",
+    "source": "libnftnl/libnftnl-1.3.1.tar.xz",
+    "member": "libnftnl-1.3.1/COPYING",
+    "sha256": "98193898c663001eff2fdcfb676e210c13042bc1a05e8d570c363efa396f8e24"
+  },
+  {
+    "path": "musl/musl-1.2.6/COPYRIGHT",
+    "source": "musl/musl-1.2.6.tar.gz",
+    "member": "musl-1.2.6/COPYRIGHT",
+    "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+  },
+  {
+    "path": "ncurses/ncurses-6.6-20260516/package/debian-mingw64/copyright",
+    "source": "ncurses/ncurses-6.6-20260516.tgz",
+    "member": "ncurses-6.6-20260516/package/debian-mingw64/copyright",
+    "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813"
+  },
+  {
+    "path": "ncurses/ncurses-6.6-20260516/package/debian-mingw/copyright",
+    "source": "ncurses/ncurses-6.6-20260516.tgz",
+    "member": "ncurses-6.6-20260516/package/debian-mingw/copyright",
+    "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813"
+  },
+  {
+    "path": "ncurses/ncurses-6.6-20260516/package/debian/copyright",
+    "source": "ncurses/ncurses-6.6-20260516.tgz",
+    "member": "ncurses-6.6-20260516/package/debian/copyright",
+    "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813"
+  },
+  {
+    "path": "ncurses/ncurses-6.6-20260516/COPYING",
+    "source": "ncurses/ncurses-6.6-20260516.tgz",
+    "member": "ncurses-6.6-20260516/COPYING",
+    "sha256": "a85ca5bef8ce71f013bc5f4306c681881b248450f3b63722589891f0b69ea52d"
+  },
+  {
+    "path": "openssl/openssl-3.5.10/LICENSE.txt",
+    "source": "openssl/openssl-3.5.10.tar.gz",
+    "member": "openssl-3.5.10/LICENSE.txt",
+    "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+  },
+  {
+    "path": "pax-utils/pax-utils-1.3.9/COPYING",
+    "source": "pax-utils/pax-utils-1.3.9.tar.xz",
+    "member": "pax-utils-1.3.9/COPYING",
+    "sha256": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4"
+  },
+  {
+    "path": "readline/readline-8.3/COPYING",
+    "source": "readline/readline-8.3.tar.gz",
+    "member": "readline-8.3/COPYING",
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  {
+    "path": "sqlite/sqlite-autoconf-3530400/autosetup/LICENSE",
+    "source": "sqlite/sqlite-autoconf-3530400.tar.gz",
+    "member": "sqlite-autoconf-3530400/autosetup/LICENSE",
+    "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18"
+  },
+  {
+    "path": "sqlite/sqlite-autoconf-3530400/tea/license.terms",
+    "source": "sqlite/sqlite-autoconf-3530400.tar.gz",
+    "member": "sqlite-autoconf-3530400/tea/license.terms",
+    "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
+  },
+  {
+    "path": "tzdata/LICENSE",
+    "source": "tzdata/tzcode2026f.tar.gz",
+    "member": "LICENSE",
+    "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf"
+  },
+  {
+    "path": "tzdata/LICENSE",
+    "source": "tzdata/tzdata2026f.tar.gz",
+    "member": "LICENSE",
+    "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.BSD-2-Clause",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.BSD-2-Clause",
+    "sha256": "527f738966ca396cd5a68c1509390de2a780c6b614d9ee57f7544a6161938ed1"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.BSD-3-Clause",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.BSD-3-Clause",
+    "sha256": "9b718a9460fed5952466421235bc79eb49d4e9eacc920d7a9dd6285ab8fd6c6d"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.BSD-4-Clause-UC",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.BSD-4-Clause-UC",
+    "sha256": "ba7640f00d93e72e92b94b9d71f25ec53bac2f1682f5c4adcccb0018359f60f8"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.EUPL-1.2",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.EUPL-1.2",
+    "sha256": "6fc9e709ccbfe0d77fbffa2427a983282be2eb88e47b1cdb49f21a83b4d1e665"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.GPL-2.0-only",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.GPL-2.0-only",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.GPL-2.0-or-later",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.GPL-2.0-or-later",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.GPL-3.0-or-later",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.GPL-3.0-or-later",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.ISC",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.ISC",
+    "sha256": "e53348ce276358e9997014071c5294b36a18c4b34f32f00ee57b9acce0aafd63"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.LGPL-2.1-or-later",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.LGPL-2.1-or-later",
+    "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/Documentation/licenses/COPYING.MIT",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/Documentation/licenses/COPYING.MIT",
+    "sha256": "8555341619542abb48c102afd954e42d4478e5be16ad3d5af7b0ff71009e7348"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/libblkid/COPYING",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/libblkid/COPYING",
+    "sha256": "f03b01c1251bc3bfee959aea99ed7906a0b08a2ff132d55a1ece18ee573a52a1"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/libfdisk/COPYING",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/libfdisk/COPYING",
+    "sha256": "f03b01c1251bc3bfee959aea99ed7906a0b08a2ff132d55a1ece18ee573a52a1"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/liblastlog2/COPYING",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/liblastlog2/COPYING",
+    "sha256": "d0a359f02d74adc85263c88a1f2e9911e96619fef67067e832ef7936b0606863"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/libmount/COPYING",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/libmount/COPYING",
+    "sha256": "5f12c2408a84be40fbff8ad7e281aa4e884fb92ee3f9a61aedf886a9503d3500"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/libsmartcols/COPYING",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/libsmartcols/COPYING",
+    "sha256": "f03b01c1251bc3bfee959aea99ed7906a0b08a2ff132d55a1ece18ee573a52a1"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/libuuid/COPYING",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/libuuid/COPYING",
+    "sha256": "5068749ee9c2f2c545af4a4de9fde3c39dc8d90af47cc0b3a42700116f9b7e71"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/pam_lastlog2/COPYING",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/pam_lastlog2/COPYING",
+    "sha256": "d0a359f02d74adc85263c88a1f2e9911e96619fef67067e832ef7936b0606863"
+  },
+  {
+    "path": "util-linux/util-linux-2.42.3/COPYING",
+    "source": "util-linux/util-linux-2.42.3.tar.xz",
+    "member": "util-linux-2.42.3/COPYING",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  {
+    "path": "wireguard-tools/wireguard-tools-1.0.20260223/COPYING",
+    "source": "wireguard-tools/wireguard-tools-1.0.20260223.tar.xz",
+    "member": "wireguard-tools-1.0.20260223/COPYING",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  {
+    "path": "xz/xz-5.8.4/COPYING",
+    "source": "xz/xz-5.8.4.tar.gz",
+    "member": "xz-5.8.4/COPYING",
+    "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8"
+  },
+  {
+    "path": "xz/xz-5.8.4/COPYING.0BSD",
+    "source": "xz/xz-5.8.4.tar.gz",
+    "member": "xz-5.8.4/COPYING.0BSD",
+    "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1"
+  },
+  {
+    "path": "xz/xz-5.8.4/COPYING.GPLv2",
+    "source": "xz/xz-5.8.4.tar.gz",
+    "member": "xz-5.8.4/COPYING.GPLv2",
+    "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+  },
+  {
+    "path": "xz/xz-5.8.4/COPYING.GPLv3",
+    "source": "xz/xz-5.8.4.tar.gz",
+    "member": "xz-5.8.4/COPYING.GPLv3",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  {
+    "path": "xz/xz-5.8.4/COPYING.LGPLv2.1",
+    "source": "xz/xz-5.8.4.tar.gz",
+    "member": "xz-5.8.4/COPYING.LGPLv2.1",
+    "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+  },
+  {
+    "path": "xz/xz-5.8.4/build-aux/license-check.sh",
+    "source": "xz/xz-5.8.4.tar.gz",
+    "member": "xz-5.8.4/build-aux/license-check.sh",
+    "sha256": "2b3fa1d23cb2ab084f3d919908159473cc0e1eed059d106e2a2857c0ec8af98a"
+  },
+  {
+    "path": "zlib/zlib-1.4/LICENSE",
+    "source": "zlib/zlib-1.4.tar.gz",
+    "member": "zlib-1.4/LICENSE",
+    "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+  },
+  {
+    "path": "zlib/zlib-1.4/contrib/dotzlib/LICENSE_1_0.txt",
+    "source": "zlib/zlib-1.4.tar.gz",
+    "member": "zlib-1.4/contrib/dotzlib/LICENSE_1_0.txt",
+    "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951"
+  },
+  {
+    "path": "zlib/zlib-1.4/contrib/minizip/LICENSE.Info-Zip",
+    "source": "zlib/zlib-1.4.tar.gz",
+    "member": "zlib-1.4/contrib/minizip/LICENSE.Info-Zip",
+    "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
+  },
+  {
+    "path": "zstd/zstd-1.6.0/COPYING",
+    "source": "zstd/zstd-1.6.0.tar.gz",
+    "member": "zstd-1.6.0/COPYING",
+    "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+  },
+  {
+    "path": "zstd/zstd-1.6.0/LICENSE",
+    "source": "zstd/zstd-1.6.0.tar.gz",
+    "member": "zstd-1.6.0/LICENSE",
+    "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+  }
+]

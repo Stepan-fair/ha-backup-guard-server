@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "repository": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main",
+  "architecture": "x86_64",
+  "packages": {"wireguard-tools-wg": "1.0.20260223-r0", "iproute2-minimal": "7.0.0-r0", "iptables": "1.8.13-r0", "tzdata": "2026f-r0"},
+  "sources": {"wireguard-tools": "https://git.zx2c4.com/wireguard-tools/", "iproute2": "https://git.kernel.org/pub/scm/network/iproute2/iproute2.git", "iptables": "https://git.netfilter.org/iptables/", "tzdata": "https://www.iana.org/time-zones"},
+  "licenses": {"wireguard-tools": "GPL-2.0-only", "iproute2": "GPL-2.0-or-later", "iptables": "GPL-2.0-or-later", "tzdata": "Public-Domain"}
+}

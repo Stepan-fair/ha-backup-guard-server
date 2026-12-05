@@ -1,0 +1,141 @@
+name: Validate and publish
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check secrets in code and history
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/guard-tools" "$RUNNER_TEMP/guard-private" "$RUNNER_TEMP/guard-audit"
+          curl --fail --location --proto '=https' --tlsv1.2 --retry 3 -o "$RUNNER_TEMP/guard-tools/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          printf '%s  %s\n' 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb "$RUNNER_TEMP/guard-tools/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/guard-tools/gitleaks.tar.gz" -C "$RUNNER_TEMP/guard-tools" gitleaks
+          "$RUNNER_TEMP/guard-tools/gitleaks" git . --log-opts=--all --redact --no-banner --report-format json --report-path "$RUNNER_TEMP/guard-private/history.json" >"$RUNNER_TEMP/guard-private/history.log" 2>&1
+          "$RUNNER_TEMP/guard-tools/gitleaks" dir . --redact --no-banner --report-format json --report-path "$RUNNER_TEMP/guard-private/files.json" >"$RUNNER_TEMP/guard-private/files.log" 2>&1
+      - name: Check standalone receiver definition and host mount boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e backup_receiver/config.json
+          python3 -m unittest discover -s receiver -v
+          export GUARD_IMAGE="$(printf '%064d' 0)" GUARD_DATA_DIR="$RUNNER_TEMP/receiver-example" GUARD_BIND_IP=127.0.0.1
+          docker compose -f receiver/compose.yaml config --quiet
+      - name: Build pinned image
+        run: |
+          python3 -m unittest discover -s tests -p test_native_package.py -v
+          python3 tools/fetch_build_inputs.py
+          docker build --label org.opencontainers.image.source=https://github.com/Stepan-fair/ha-backup-guard --label org.opencontainers.image.revision="$GITHUB_SHA" -t backup-guard:ci .
+      - name: Linux behavioral and permission tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --cap-add SYS_CHROOT --cap-add CHOWN --cap-add SETUID --cap-add SETGID \
+            --cap-add SETPCAP --cap-add DAC_OVERRIDE --cap-add FOWNER \
+            --security-opt no-new-privileges --memory 512m --cpus 2 --pids-limit 64 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=4g,mode=1777 \
+            --mount "type=bind,src=$PWD/tests,dst=/tests,readonly" \
+            --mount "type=bind,src=$PWD/tools,dst=/tools,readonly" \
+            --entrypoint python3 backup-guard:ci -m unittest discover -s /tests -v
+      - name: Image vulnerabilities, secrets and SBOM
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --proto '=https' --tlsv1.2 --retry 3 -o "$RUNNER_TEMP/guard-tools/trivy.tar.gz" https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz
+          printf '%s  %s\n' bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf "$RUNNER_TEMP/guard-tools/trivy.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/guard-tools/trivy.tar.gz" -C "$RUNNER_TEMP/guard-tools" trivy
+          docker save --output "$RUNNER_TEMP/guard-image.tar" backup-guard:ci
+          raw="$RUNNER_TEMP/guard-private/image.json"
+          audit="$RUNNER_TEMP/guard-audit"
+          "$RUNNER_TEMP/guard-tools/trivy" image --input "$RUNNER_TEMP/guard-image.tar" --timeout 15m --scanners vuln,secret --format json --output "$raw" >"$RUNNER_TEMP/guard-private/image.log" 2>&1
+          image_id=$(docker image inspect backup-guard:ci --format '{{.Id}}')
+          engine_sha=$(docker run --rm --network none --cap-drop ALL --user 65531:65530 --entrypoint sha256sum backup-guard:ci /usr/local/bin/syncthing | cut -d ' ' -f 1)
+          python3 tools/check_scan.py "$raw" --image-id "$image_id" --engine-sha "$engine_sha" > "$audit/assessment.json" 2>"$RUNNER_TEMP/guard-private/assessment.log"
+          "$RUNNER_TEMP/guard-tools/trivy" convert --format cyclonedx --output "$audit/sbom.cdx.json" "$raw" >"$RUNNER_TEMP/guard-private/sbom.log" 2>&1
+          printf '%s\n' "$image_id" > "$audit/image-id.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: success()
+        with:
+          name: audit
+          path: ${{ runner.temp }}/guard-audit/
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: success() && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: verified-image
+          path: ${{ runner.temp }}/guard-image.tar
+          retention-days: 1
+      - name: Assemble verified corresponding sources
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          mkdir -p "$RUNNER_TEMP/guard-source"
+          python3 tools/source_bundle.py --output "$RUNNER_TEMP/guard-source/backup-guard-corresponding-sources.tar.gz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: success() && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: corresponding-sources
+          path: ${{ runner.temp }}/guard-source/
+          retention-days: 30
+  publish:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify release version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          test "$RELEASE_TAG" = "v$(jq -r .version backup_source/config.json)"
+          test "$RELEASE_TAG" = "v$(jq -r .version backup_server/config.json)"
+      - name: Download verified image artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: gh run download "$RUN_ID" --name verified-image --dir verified
+      - name: Load verified image
+        run: docker load --input verified/guard-image.tar
+      - name: Publish corresponding sources before distributing binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh run download "$RUN_ID" --name corresponding-sources --dir source-release
+          flags=()
+          case "$RELEASE_TAG" in
+            *-rc.*) flags+=(--prerelease --latest=false) ;;
+          esac
+          gh release create "$RELEASE_TAG" source-release/* --verify-tag --title "$RELEASE_TAG" --notes-file RELEASE_NOTES.md "${flags[@]}"
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the tested image without rebuilding
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          image="ghcr.io/stepan-fair/ha-backup-guard:${RELEASE_TAG#v}"
+          docker tag backup-guard:ci "$image"
+          docker push "$image"

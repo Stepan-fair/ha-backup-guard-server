@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+/data/
+*.tar
+*.key
+options.json
+.serena/
+.superpowers/
+*.pem
+*.sqlite*
+*.db
+*.log
+/runtime/
+/build_inputs/
+/.source-cache/
