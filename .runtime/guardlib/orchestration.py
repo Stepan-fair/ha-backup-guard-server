@@ -109,7 +109,7 @@ class NativeRuntime:
         else:
             store=ArchiveStore(root,binding['pair_id'],binding['source_instance'],settings['budget_bytes'],
                 settings['reserve_bytes'],private_staging=True,client_budget_bytes=pair['quota_bytes'],
-                calendar_timezone=settings['timezone'],recover_pruning=False)
+                calendar_timezone=settings['timezone'],profile=pair['keep_local'],recover_pruning=False)
         entry=self.peer(pair,journal,api);transport=entry['transport']
         approval=RestoreApproval(journal.root,pair['peer_public_key'],binding)
         channel=ReceiverChannel(journal,binding,pair['peer_public_key'])

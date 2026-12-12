@@ -100,7 +100,7 @@ def _validate_invitation_body(body, *, now):
         raise ValueError('Invalid archive binding')
     if label(body['label']) != body['label']:raise ValueError('Noncanonical client label')
     maximum = _integer(body['max_backup_bytes'],1,2**63)
-    _integer(body['keep_local'],1,3)
+    _integer(body['keep_local'],1,4)
     if _integer(body['quota_bytes'],1,2**63) < 2*maximum:
         raise ValueError('Client quota cannot hold staging and an independent archive')
     network = _client_network(body)

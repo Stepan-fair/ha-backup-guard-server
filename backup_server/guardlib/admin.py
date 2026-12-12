@@ -20,6 +20,8 @@ from .policy import validate_policy
 from .state import Journal,read_regular
 from .downloads import Downloads
 
+from .wizard import diagnose,guide,capacity,recommended,PROFILES
+
 GB=10**9
 MESSAGES={
     'actual_backup_too_large':'Архив превышает лимит. Увеличьте максимум на Server, перенесите код в настройки Client и перезапустите оба приложения. Существующую копию не удаляйте.',
@@ -70,7 +72,7 @@ class Admin:
         self.registry,self.journal,self.open_journal=registry,journal,open_journal
         self.runtime=None;self.issue=None;self.busy=False;self.lock=threading.RLock()
         self.tasks=queue.Queue(1);self.view='main';self.mounts=[];self.last_result=''
-        self.restarting=False
+        self.restarting=False;self.suggestion=None;self.needs_restart=False
         self.configuration_changed=False
         self.downloads=Downloads();self.stores={};self.volume=None;self.archive_labels={}
 
@@ -90,6 +92,8 @@ class Admin:
                 if value['role']=='client' and e and e['instance_sha256'] is None and 'job_id' in e['job']:
                     try:
                         job=self.ha.enroll_job(e['job'])
+                        try:self.suggestion=recommended(self.ha.find_job(job,verify_job=False)['bytes'])
+                        except Exception:self.suggestion=None
                         self.config.update(enrollment=dict(job=job,instance_sha256=job['instance_sha256']))
                         self.issue=None
                     except Exception:pass
@@ -117,6 +121,10 @@ class Admin:
                 result['message']='Настройки изменены. Прежняя передача остановлена, архивы сохранены. Перезапустите приложение, затем выполните новое сопряжение.'
                 result['actions'].append({'action':'restart','label':'Перезапустить приложение'})
                 return result
+            result['guide']=guide(c,self)
+            if self.needs_restart:
+                result['guide']['hint']='Настройки сохранены. Для их применения перезапустите приложение кнопкой ниже.'
+            result['actions'].append({'action':'diagnose','label':'Проверить настройки'})
             if role=='server':self._server_view(result,c)
             else:self._client_view(result,c)
             result['actions'].append({'action':'restart','label':'Перезапустить приложение'})
@@ -130,7 +138,7 @@ class Admin:
                 field('budget_gb','Общий бюджет копий, ГБ',1000,'number'),
                 field('reserve_gb','Резерв свободного места, ГБ',50,'number',help=space_hint('/data')+'Для резервных копий HA этот объём также должен оставаться свободным на системном диске после сборки файла.'),
                 field('timezone','Часовой пояс календарных копий','UTC'),
-                field('mode','Способ соединения','wireguard',choices=[dict(value='wireguard',label='WireGuard — UDP'),dict(value='direct',label='Прямое шифрованное соединение — TCP')]),
+                field('mode','Способ соединения','wireguard',choices=[dict(value='wireguard',label='Встроенный WireGuard — UDP'),dict(value='direct',label='Шифрованный TCP — локальная сеть, готовый VPN или прямой доступ')]),
                 field('server_host','Адрес сервера со стороны клиента (домен или IP без https:// и порта)'),
                 field('port','Внешний порт (UDP: 51820; TCP: 22000)',51820,'number'),
                 field('subnet','Подсеть WireGuard','10.203.248.0/24',help='Не должна совпадать с домашними сетями.'),
@@ -162,8 +170,11 @@ class Admin:
         r['forms'].append(form('invite','Добавить клиент','Создать приглашение',[
             field('label','Название клиента'),field('quota_gb','Квота клиента, ГБ',250,'number'),
             field('max_gb','Максимальный размер одной копии, ГБ',1 if s.get('backend')=='location' else 32,'number'),
-            field('keep_local','Постоянных копий на клиенте',2,'number',min=1,max=2,
-                  help='В режиме HA новые задания остановятся после дополнительной копии. Удаление недоступно.' if s.get('backend')=='location' else '2 — обычный режим. 1 — при нехватке места допускается удалить единственную локальную копию после свежей проверки HDD и подтверждённого восстановления.')]))
+            field('keep_local','Профиль хранения',2,'profile',choices=[
+                      dict(value=str(i),label=PROFILES[i]+f' · до {i+1} без удаления' if s.get('backend')=='location'
+                           else PROFILES[i]+f' · локально {i} · на диске '+('3 / 4 / 3 / 4' if i==3 else '1 / 1 / 1 / 1'))
+                      for i in (1,2,3)],
+                  help='В режиме HA новые задания остановятся после дополнительной копии. Удаление недоступно.' if s.get('backend')=='location' else 'На диске указаны последние / недельные / месячные / квартальные. Для экономного режима допускается удаление единственной локальной копии после подтверждения восстановления и свежей проверки HDD.')]))
         r['forms'].append(form('confirm','Ответ нового клиента','Подтвердить клиента',[field('code','Код ответа','','textarea')]))
         options=[dict(value=k,label=v['pair']['label']+' · '+str(v['pair']['max_backup_bytes']//GB)+' ГБ · '+k[-8:])
                  for k,v in history.items() if not v['revoked'] and self.runtime and k in self.runtime.peers]
@@ -204,7 +215,7 @@ class Admin:
                 field('confirmed','Все прежние архивы сохранить; старого клиента отключу на сервере. Новое сопряжение не получает разрешения на удаление.',False,'checkbox'),
                 field('fresh','Подготовить новую первую копию (обязательно при смене ключа HA)',False,'checkbox'),
                 field('recovery_saved','При создании новой копии: аварийный комплект нового ключа сохранён отдельно от HA',False,'checkbox')]))
-        if self.view=='settings' or pair is None and e is None:
+        if self.view=='settings' or pair is None:
             r['forms'].append(form('configure_client','Расписание и ограничения','Сохранить настройки',[
                 field('timezone','Часовой пояс',p['timezone']),field('hour','Час запуска',p['hour'],'number',min=0,max=23),
                 field('minute','Минута запуска',p['minute'],'number',min=0,max=59),
@@ -213,10 +224,18 @@ class Admin:
                 field('enable_creation','Автоматически создавать копии',p['enable_creation'],'checkbox'),
                 field('enable_pruning','Удалять старые локальные копии после подтверждённого восстановления',p['enable_pruning'],'checkbox')]))
         if pair and self.view=='settings':
+            r['forms'].append(form('hold_mode','Хранилище HA без удаления','Сохранить режим',[
+                field('hold','Накапливать до 14 архивов на обеих сторонах',p['hold'],'checkbox',
+                      help='Только Server RC6 или новее в режиме резервных копий HA. Остановка после 14 копий либо раньше при нехватке места. Не меняет квоту. Удаление должно быть выключено.')]))
             r['forms'].append(form('apply_limit','Увеличить лимит без нового сопряжения','Применить лимит',[
                 field('code','Подписанный код увеличения от Server','','textarea'),
                 field('max_gb','Подтвердите новый максимум, ГБ','','number',min=1)]))
         if e is None:
+            r['forms'].insert(0,form('quick_start','Быстрый запуск','Подготовить первую копию',[
+                field('timezone','Часовой пояс',p['timezone']),
+                field('automatic','После подключения создавать ежедневно в 05:00',True,'checkbox'),
+                field('recovery_saved','Аварийный комплект скачан и сохранён отдельно от HA',False,'checkbox',
+                      help='Быстрый запуск сохраняет резерв места, отключает удаление и использует указанное время. Для другого расписания откройте расширенные настройки.')]))
             r['forms'].append(form('prepare','Первая копия','Подготовить первую копию',[
                 field('recovery_saved','Я сохранил аварийный комплект текущих копий отдельно от HA',False,'checkbox')]))
             r['message']=self.issue or 'В настройках резервных копий HA включите шифрование, локальное хранение без автоматического удаления; штатное расписание — «Никогда». Состав: HA с базой, все приложения и SSL. Затем сохраните аварийный комплект.'
@@ -228,6 +247,7 @@ class Admin:
             r['forms'].append(form('pair','Подключение к серверу','Принять приглашение',[
                 field('code','Приглашение сервера (действует 15 минут)','','textarea')]))
             r['message']=self.issue or 'Первая копия подготовлена. Создайте приглашение на сервере и вставьте его сюда.'
+            if self.suggestion:r['message']+=f' Рекомендованный лимит на Server с запасом 50% — {self.suggestion} ГБ.'
         else:
             if c['pair_response'] is not None:
                 r['actions'].append({'action':'pair_response','label':'Повторно получить ответ для сервера'})
@@ -244,7 +264,7 @@ class Admin:
                     if incident.get('overdue'):r['message']+=' Более 36 часов нет свежей проверенной копии.'
                 r['message']+=progress_text(self.runtime.progress(pair['binding']['pair_id']))
                 if not p['enable_pruning']:
-                    slots=max(0,pair['keep_local']+1-len(owned)-int(bool(pending)))
+                    slots=max(0,capacity(dict(p,keep_local=pair['keep_local']))-len(owned)-int(bool(pending)))
                     r['message']+=f' До остановки без удаления осталось заданий: {slots}.'
                 if owned:
                     last=owned[-1]['record']
@@ -270,6 +290,9 @@ class Admin:
         with self.lock:
             name=body.get('action');c=self.config.get()
             require(not self.configuration_changed or name=='restart','restart_required')
+            if name=='diagnose':
+                exact(body,())
+                return diagnose(c,self)
             if name in ('refresh','settings'):
                 exact(body,());self.view='settings' if name=='settings' else 'main'
                 if name=='refresh' and c['role']=='server':self._mounts()
@@ -279,12 +302,14 @@ class Admin:
                 def restart():
                     self.restarting=True
                     try:self.local.http('POST','/addons/self/restart')
-                    except Exception:self.restarting=False;raise
+                    except Exception:self.restarting=False;self.suggestion=None;raise
                 return self.enqueue(restart)
             if c['role']=='server':
                 reply=self._server_action(user,name,body,c)
             else:
                 reply=self._client_action(name,body,c)
+            if name in ('hold_mode','apply_limit','raise_limit','confirm') or name=='configure_client' and c['pair']:
+                self.needs_restart=True
             if name in ('pair','confirm','configure_server','invite'):
                 self.issue=None
             return reply
@@ -398,6 +423,13 @@ class Admin:
         raise ValueError('Unknown server action')
 
     def _client_action(self,name,b,c):
+        if name=='hold_mode':
+            exact(b,('hold',))
+            require(c['pair'] and type(b['hold']) is bool and not c['policy']['enable_pruning']
+                    and not self.busy and not self.journal.get('delete') and not self.journal.get('pending'),'ha_busy')
+            policy=validate_policy(dict(c['policy'],hold=b['hold']))
+            self.config.update(policy=policy)
+            return {'message':'Режим сохранён. Перезапустите Client. Файлы останутся на месте.'}
         if name=='apply_limit':
             from .limits import apply
             exact(b,('code','max_gb'))
@@ -409,7 +441,7 @@ class Admin:
             policy=validate_policy(dict(c['policy'],max_backup_bytes=size))
             self.config.update(pair=pair,policy=policy)
             self.view='main';self.issue=None
-            return {'message':'Максимум сохранён. Перезапустите Server, затем Client. Сопряжение и прежние архивы сохранены.'}
+            return {'message':'Максимум сохранён. Если Server уже перезапущен, перезапустите только Client. Прежние архивы сохранены.'}
         if name=='reset_client':
             exact(b,('confirmed','fresh','recovery_saved'))
             require(b['confirmed'] is True and type(b['fresh']) is bool and type(b['recovery_saved']) is bool
@@ -424,7 +456,7 @@ class Admin:
                 self.runtime.command(c['pair']['binding']['pair_id'],'pause')
             replacement=initial('client')
             replacement['journal_id']='client-state-'+secrets.token_hex(16)
-            replacement['policy']=dict(c['policy'],enable_creation=False,enable_pruning=False)
+            replacement['policy']=dict(c['policy'],enable_creation=False,enable_pruning=False,hold=False)
             if not fresh:
                 replacement.update(enrollment=e,recovery_sha256=c['recovery_sha256'],historical=c['historical'])
             self.config.update(**replacement);self.configuration_changed=True
@@ -447,15 +479,26 @@ class Admin:
             if c['pair'] is not None:require(p['max_backup_bytes']<=c['pair']['max_backup_bytes'],'maximum_exceeds_server')
             self.config.update(policy=p);self.view='main';self.issue=None
             return {'message':'Настройки сохранены. Для уже работающего клиента перезапустите приложение.'}
-        if name=='prepare':
-            exact(b,('recovery_saved',));require(b['recovery_saved'] is True and c['enrollment'] is None,'invalid_enrollment')
+        if name in ('prepare','quick_start'):
+            quick=name=='quick_start'
+            exact(b,('recovery_saved','timezone','automatic') if quick else ('recovery_saved',))
+            require(b['recovery_saved'] is True and c['enrollment'] is None,'invalid_enrollment')
+            policy=c['policy']
+            if quick:
+                policy=validate_policy(dict(policy,timezone=b['timezone'],hour=5,minute=0,enable_creation=b['automatic'],
+                                            enable_pruning=False,hold=False))
             key=hashlib.sha256(self.ha.config().encode()).hexdigest();self.ha.info()
-            require(shutil.disk_usage('/backup').free>=c['policy']['max_backup_bytes']+c['policy']['source_reserve_bytes'],'source_full')
+            free=shutil.disk_usage('/backup').free
+            if quick:
+                allowed=(free-policy['source_reserve_bytes'])//GB
+                require(allowed>=1,'source_full')
+                policy=validate_policy(dict(policy,max_backup_bytes=min(allowed*GB,policy['max_backup_bytes'])))
+            require(free>=policy['max_backup_bytes']+policy['source_reserve_bytes'],'source_full')
             job=dict(name='Backup Guard '+secrets.token_hex(16),started=datetime.now(timezone.utc).isoformat(),
                      components=self.ha.expected_components(),key_sha256=key)
             require(not self.busy,'operation_busy')
             baseline=self.ha.historical_inventory()
-            self.config.update(enrollment=dict(job=job,instance_sha256=None),recovery_sha256=key,historical=baseline)
+            self.config.update(enrollment=dict(job=job,instance_sha256=None),recovery_sha256=key,historical=baseline,policy=policy)
             def create():
                 job['job_id']=self.ha.create_exact_job(job['name'],key)
                 self.config.update(enrollment=dict(job=job,instance_sha256=None))
@@ -466,7 +509,7 @@ class Admin:
             now=int(datetime.now(timezone.utc).timestamp());raw=b['code'].strip().encode();offer=read_invitation(raw,now=now)
             client=dict(self._identity(self.journal.signer,offer['network']['mode']),instance_sha256=e['instance_sha256'],epoch=self.journal.epoch)
             metadata=self.ha.find_job(e['job'],verify_job=False)
-            require(metadata['bytes']<=offer['max_backup_bytes'],'actual_backup_too_large')
+            require(metadata['bytes']<=min(offer['max_backup_bytes'],c['policy']['max_backup_bytes']),'actual_backup_too_large')
             reply,pair=accept_invitation(raw,self.journal.signer,client,now=now)
             policy=dict(c['policy'],keep_local=pair['keep_local'],max_backup_bytes=min(c['policy']['max_backup_bytes'],pair['max_backup_bytes']))
             self.config.update(pair=pair,policy=policy,pair_response=reply.decode())

@@ -79,7 +79,7 @@ def _check_work(current):
         date.fromisoformat(current["day"])
     require(type(current["paused"]) is bool and type(current["degraded"]) is bool, "invalid_private_state")
     owned = current["owned"]
-    require(type(owned) is list and len(owned) <= 3, "invalid_private_state")
+    require(type(owned) is list and len(owned) <= 14, "invalid_private_state")
     for item in owned:
         require(type(item) is dict and item.keys() == {"job", "record"}, "invalid_private_state")
         _check_job(item["job"], item["record"])
@@ -89,7 +89,7 @@ def _check_work(current):
         require(type(p) is dict and {"phase", "job"} <= p.keys() and
                 p.keys() <= {"phase", "job", "work_name", "work_id", "record"} and
                 p["phase"] in {"create", "snapshot", "transferring", "received"}
-                and len(owned) < 3 and current["delete"] is None, "invalid_private_state")
+                and len(owned) < 14 and current["delete"] is None, "invalid_private_state")
         if p["phase"] != "create" or "work_name" in p:
             require(re.fullmatch("[a-f0-9]{32}\\.part", p.get("work_name", "")) and
                     type(p.get("work_id")) is list and len(p["work_id"]) == 2
@@ -106,7 +106,7 @@ def _check_work(current):
                     re.fullmatch("[0-9a-f]{32}", intent["challenge"]), "invalid_private_state")
             validate_record(intent["record"])
             if field == "delete":
-                require(intent["phase"] == "intent" and any(i["record"] == intent["record"] for i in owned),
+                require(len(owned)<=4 and intent["phase"] == "intent" and any(i["record"] == intent["record"] for i in owned),
                         "invalid_private_state")
 
 

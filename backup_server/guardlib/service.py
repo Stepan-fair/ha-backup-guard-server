@@ -44,17 +44,18 @@ def _envelope(body, binding, lane, *, reply=False):
 
 
 def _job_args(kind, args, instance):
+    require(type(args) is dict,"invalid_message")
     if kind == "READY":
-        _fields(args, {"max_bytes", "owned"})
+        _fields(args, {"max_bytes", "owned", "hold"} if args.get("hold") is True else {"max_bytes", "owned"})
         require(type(args["max_bytes"]) is int and args["max_bytes"] > 0, "invalid_message")
         records = args["owned"]
-        require(type(records) is list and len(records) <= 2, "invalid_message")
+        require(type(records) is list and len(records) <= (13 if args.get("hold") is True else 3), "invalid_message")
     elif kind in {"VERIFY", "FINAL"}:
         final = kind == "FINAL"
         _fields(args, {"records", "verification_id", "challenge"} if final else {"records", "challenge"})
         require(_identity(args["challenge"]), "invalid_message")
         records = args["records"]
-        require(type(records) is list and 1 <= len(records) <= 3,
+        require(type(records) is list and 1 <= len(records) <= (14 if kind=="VERIFY" else 4),
                 "invalid_message")
         if final:
             require(_identity(args["verification_id"]) and _identity(args["challenge"]), "invalid_message")
@@ -278,7 +279,7 @@ def basename(record):
 class ReceiverWorker:
     def __init__(self, journal, store, volume, transport, max_bytes, acceptance, clock=time.monotonic,
                  *, finish_staging=None, keep_local=2):
-        require(type(keep_local) is int and keep_local in (1,2), 'invalid_settings')
+        require(type(keep_local) is int and keep_local in (1,2,3), 'invalid_settings')
         self.keep_local=keep_local
         self.j, self.store, self.volume, self.transport = journal, store, volume, transport
         self.max_bytes, self.acceptance, self.clock = max_bytes, acceptance, clock
@@ -321,11 +322,16 @@ class ReceiverWorker:
 
     def _handle(self, kind, args, authorization):
         if kind == "READY":
-            _fields(args, {"max_bytes", "owned"})
+            _fields(args, {"max_bytes", "owned", "hold"} if args.get("hold") is True else {"max_bytes", "owned"})
             size = args["max_bytes"]
             require(type(size) is int and 0 < size <= self.max_bytes, "receiver_full")
             require(self.j.get("active") is None, "transfer_pending")
+            from .location_store import LocationStore
+            hold=args.get('hold') is True
+            require(not hold or isinstance(self.store,LocationStore),'receiver_denied')
+            require(len(args['owned']) <= (13 if hold else self.keep_local),'receiver_denied')
             self._check_inventory(args["owned"])
+            if isinstance(self.store,LocationStore):self.store.pin_identities(args['owned'])
             self.store.preflight(size)
             return args
         from .location_store import LocationStore
@@ -404,10 +410,12 @@ class ReceiverWorker:
     def _verify(self, kind, args):
         _fields(args, {"records", "challenge"} if kind == "VERIFY" else {"records", "challenge", "verification_id"})
         records = args["records"]
-        require(type(records) is list and 1 <= len(records) <= 3, "invalid_message")
+        require(type(records) is list and 1 <= len(records) <= (14 if kind=="VERIFY" else 4), "invalid_message")
         for record in records:
             validate_record(record)
         self._check_inventory(records)
+        from .location_store import LocationStore
+        require(len(records)<=4 or isinstance(self.store,LocationStore),"invalid_message")
         generations = self.store.pin_identities(records)
         if kind == "VERIFY":
             self.generations = None
@@ -463,6 +471,8 @@ class SourceWorker:
         from .policy import validate_policy
         self.policy=None if policy is None else validate_policy(policy)
         self.keep_local=2 if self.policy is None else self.policy['keep_local']
+        self.hold=bool(self.policy and self.policy['hold'])
+        require(not self.hold or not self.pruning,'invalid_settings')
         self.recovery_sha256=recovery_sha256
         self.historical={} if historical is None else dict(historical)
         self.policy_lock = threading.Lock()
@@ -491,14 +501,15 @@ class SourceWorker:
         if self.j.get("paused") or self.halted():
             return "paused"
         deleting = self.j.get("delete")
+        require(not (deleting and self.hold),'inventory_reconciliation')
         if deleting:
             return self._reconcile_delete(deleting)
         pending = self.j.get("pending")
         if pending:
             return self._advance(pending)
         owned = self.j.get("owned")
-        if len(owned) >= self.keep_local+1:
-            if self.pruning and self.acceptance([o["record"] for o in owned]) == "restore_accepted":
+        if len(owned) >= (14 if self.hold else self.keep_local+1):
+            if not self.hold and len(owned)==self.keep_local+1 and self.pruning and self.acceptance([o["record"] for o in owned]) == "restore_accepted":
                 return self._prune(owned)
             return "local_limit"
         from .policy import local_time,due
@@ -528,6 +539,7 @@ class SourceWorker:
             return self._prune(owned)
         ready_sent = self.clock()
         plan = {"max_bytes": self.max_bytes, "owned": [item["record"] for item in owned]}
+        if self.hold:plan['hold']=True
         response = self.channel.rpc("READY", plan)
         require(response == plan, "receiver_denied")
         grant = self.channel.current()

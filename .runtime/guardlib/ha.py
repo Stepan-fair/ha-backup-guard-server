@@ -223,19 +223,26 @@ class HomeAssistant:
         self._ws = ws
         self._http = http
 
+    @staticmethod
+    def _readiness(c):
+        create=c["create_backup"]
+        agent=c["agents"].get(LOCAL,{})
+        blank={"copies":None,"days":None}
+        return dict(
+            encrypted=(c["automatic_backups_configured"] is True and agent.get("protected",True) is True
+                       and isinstance(create.get("password"),str) and bool(create["password"].strip())),
+            scope=(create["agent_ids"]==[LOCAL] and create["include_all_addons"] is True
+                   and create["include_database"] is True and create["include_folders"]==["ssl"]),
+            schedule=c["schedule"]["recurrence"]=="never",
+            retention=c["retention"]==blank and agent.get("retention") in (None,blank))
+
+    def readiness(self):
+        return self._readiness(self._ws("backup/config/info")["config"])
+
     def config(self):
-        c = self._ws("backup/config/info")["config"]
-        create = c["create_backup"]
-        agent = c["agents"].get(LOCAL, {})
-        retention = agent.get("retention")
-        require(c["automatic_backups_configured"] is True and c["schedule"]["recurrence"] == "never"
-                and c["retention"] == {"copies": None, "days": None}
-                and retention in (None, {"copies": None, "days": None})
-                and agent.get("protected", True) is True and create["agent_ids"] == [LOCAL]
-                and create["include_all_addons"] is True and create["include_database"] is True
-                and create["include_folders"] == ["ssl"] and
-                isinstance(create["password"], str) and create["password"].strip(), "unsafe_ha_settings")
-        return create["password"]
+        c=self._ws("backup/config/info")["config"]
+        require(all(self._readiness(c).values()),"unsafe_ha_settings")
+        return c["create_backup"]["password"]
 
     def info(self):
         result = self._ws("backup/info")

@@ -107,6 +107,7 @@ class Configuration:
             # Previous candidates had no baseline. Never infer one implicitly.
             if type(loaded) is dict:
                 loaded.setdefault('historical',{})
+                if type(loaded.get('policy')) is dict:loaded['policy'].setdefault('hold',False)
                 loaded.setdefault('journal_id','client-state' if role=='client' else None)
             self.value=validate_configuration(loaded,role)
         except FileNotFoundError:self.save(initial(role))

@@ -444,7 +444,7 @@ def _used_bytes(root, bounded_stage=None):
     return total
 
 
-def _calendar(rows, calendar_zone=_MOSCOW):
+def _calendar(rows, calendar_zone=_MOSCOW,profile=2):
     dated = sorted((datetime.fromisoformat(row["date"]), row["slug"]) for row in rows)
     if not dated:
         return {}
@@ -454,10 +454,20 @@ def _calendar(rows, calendar_zone=_MOSCOW):
         return day.toordinal() - day.weekday(), (day.year, day.month), (day.year, (day.month - 1) // 3)
 
     latest, latest_slug = dated[-1]
-    anchors = periods(latest)
+    if type(profile) is not int or profile not in (1,2,3):
+        raise ValueError('Invalid calendar profile')
+    counts=(3,4,3,4) if profile==3 else (1,1,1,1)
     roles = {"latest": latest_slug}
+    for i,(_,slug) in enumerate(reversed(dated[:-1]),2):
+        if i>counts[0]:break
+        roles[f'latest_{i}']=slug
     for index, role in enumerate(("weekly", "monthly", "quarterly")):
-        roles[role] = next(slug for when, slug in dated if periods(when)[index] == anchors[index])
+        first={}
+        for when,slug in dated:
+            first.setdefault(periods(when)[index],slug)
+        for i,slug in enumerate(reversed(first.values()),1):
+            if i>counts[index+1]:break
+            roles[role if i==1 else f'{role}_{i}']=slug
     return roles
 
 
@@ -472,7 +482,9 @@ class ArchiveStore:
 
     def __init__(self, root: Path, source_id: str, instance_sha256: str, budget_bytes: int, reserve_bytes: int,
                  *, staging_identity=None, recover_pruning=True, private_staging=False,
-                 client_budget_bytes=None, calendar_timezone=None,read_only=False):
+                 client_budget_bytes=None, calendar_timezone=None,read_only=False,profile=2):
+        if type(profile) is not int or profile not in (1,2,3):raise ValueError('Invalid profile')
+        self.profile=profile
         from .policy import zone
         self.calendar_zone=_MOSCOW if calendar_timezone is None else zone(calendar_timezone)
         if (
@@ -1063,15 +1075,15 @@ class ArchiveStore:
     def pinned_records(self):
         """Return all durable source obligations, including unfinished admissions."""
         with self._db(write=False) as db:
-            rows = db.execute("SELECT record FROM archives WHERE source=? AND pinned=1 ORDER BY slug LIMIT 4",
+            rows = db.execute("SELECT record FROM archives WHERE source=? AND pinned=1 ORDER BY slug LIMIT 5",
                               (self.source_id,)).fetchall()
-            if len(rows) > 3:
+            if len(rows) > self.profile+1:
                 raise ValueError("Pinned inventory exceeds the source limit")
             return [json.loads(row["record"]) for row in rows]
 
     def retained(self) -> dict:
         """Return the source's active calendar roles (role -> archive slug)."""
-        return _calendar(self.receipts(),self.calendar_zone)
+        return _calendar(self.receipts(),self.calendar_zone,self.profile)
 
     def _finish_delete(self, db, row, record, expected, authorization):
         path = self.archive / _basename(record)
@@ -1149,7 +1161,7 @@ class ArchiveStore:
         groups={}
         for record in records:
             groups.setdefault((record['type'],tuple(record['components'])),[]).append(record)
-        return {slug for group in groups.values() for slug in _calendar(group,self.calendar_zone).values()}
+        return {slug for group in groups.values() for slug in _calendar(group,self.calendar_zone,self.profile).values()}
 
     def _complete_pruning(self, *, recovering=False, authorization=nullcontext, locked=False):
         failure = None

@@ -52,7 +52,7 @@ def _write_export(data, identity, volume):
     result = dict(schema=1, role=identity["role"], local_public_key=public, epoch=current["epoch"],
                   device_id=_device_id(identity["device_id"]), pending=None)
     if result["role"] == "source":
-        require(type(current["owned"]) is list and len(current["owned"]) <= 3, "invalid_private_state")
+        require(type(current["owned"]) is list and len(current["owned"]) <= 14, "invalid_private_state")
         receipts = [item["record"] for item in current["owned"]]
         pending = current["pending"]
         if pending is not None:
