@@ -10,6 +10,16 @@ class SupervisorRuntimeTests(unittest.TestCase):
         for field in ('max_backup_bytes','source_reserve_bytes'):
             self.assertEqual(DEFAULT_POLICY[field] % 10**9,0)
 
+    def test_supervisor_stacked_tmpfs(self):
+        lower='20 10 0:21 / /dev/shm rw,nosuid,nodev - tmpfs tmpfs rw'
+        upper='44 20 0:217 / /dev/shm rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw'
+        for rows in ([lower,upper],[upper,lower]):
+            table=chr(10).join(rows)
+            self.assertEqual(stage.validate_mount(table,16*1024**3,44),(0,217))
+            for unsafe in (20,45,None):
+                with self.assertRaises(ValueError):
+                    stage.validate_mount(table,16*1024**3,unsafe)
+
     def test_supervisor_default_tmpfs(self):
         line='44 10 0:217 / /dev/shm rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw'
         self.assertEqual(stage.validate_mount(line, 16*1024**3), (0,217))

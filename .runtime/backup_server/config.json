@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0-rc.3",
   "description": "Encrypted Home Assistant backup delivery and verified retention",
   "url": "https://github.com/Stepan-fair/ha-backup-guard",
   "arch": [

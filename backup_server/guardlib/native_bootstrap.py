@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import stat
 
+from .native_volume import _mount_id
+
 
 @dataclass(frozen=True)
 class StageIdentity:
@@ -15,7 +17,7 @@ class StageIdentity:
     capacity: int
 
 
-def validate_mount(mountinfo: str, capacity: int) -> tuple[int, int]:
+def validate_mount(mountinfo: str, capacity: int, mount_id: int | None = None) -> tuple[int, int]:
     """Reject overlays, aliases, ordinary disk and unbounded temporary storage."""
     if type(capacity) is not int or not 32 * 1024**2 <= capacity:
         raise ValueError('Unsafe staging capacity')
@@ -23,7 +25,10 @@ def validate_mount(mountinfo: str, capacity: int) -> tuple[int, int]:
     for line in mountinfo.splitlines():
         fields = line.split()
         if len(fields) >= 10 and fields[4] == '/dev/shm':
-            matches.append(fields)
+            # Supervisor overlays its private tmpfs on the host's /dev bind.
+            # Select by the visible kernel handle, never by order or flags.
+            if mount_id is None or fields[0] == str(mount_id):
+                matches.append(fields)
     if len(matches) != 1:
         raise ValueError('Missing or ambiguous staging mount')
     fields = matches[0]
@@ -59,10 +64,18 @@ def stage_identity(path: Path = Path('/dev/shm')) -> StageIdentity:
         raise ValueError('Unsafe staging owner or permissions')
     if path.resolve(strict=True) != path:
         raise ValueError('Staging alias is forbidden')
-    stats = os.statvfs(path)
-    capacity = stats.f_blocks * stats.f_frsize
-    mountinfo = Path('/proc/self/mountinfo').read_text(encoding='ascii')
-    major, minor = validate_mount(mountinfo, capacity)
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        if not os.path.samestat(info, os.fstat(fd)):
+            raise ValueError('Staging directory changed')
+        stats = os.fstatvfs(fd)
+        capacity = stats.f_blocks * stats.f_frsize
+        mountinfo = Path('/proc/self/mountinfo').read_text(encoding='ascii')
+        major, minor = validate_mount(mountinfo, capacity, _mount_id(fd))
+        if not os.path.samestat(info, path.lstat()):
+            raise ValueError('Staging directory changed')
+    finally:
+        os.close(fd)
     if info.st_dev != os.makedev(major, minor) or info.st_dev == path.parent.stat().st_dev:
         raise ValueError('Staging device changed')
     return StageIdentity(path, info.st_dev, info.st_ino, capacity)
