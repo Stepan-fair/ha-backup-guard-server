@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0-rc.2",
   "description": "Encrypted Home Assistant backup delivery and verified retention",
   "url": "https://github.com/Stepan-fair/ha-backup-guard",
   "arch": [
@@ -10,7 +10,6 @@
   "startup": "application",
   "boot": "auto",
   "init": false,
-  "image": "ghcr.io/stepan-fair/ha-backup-guard",
   "ingress": true,
   "ingress_port": 8099,
   "panel_admin": true,
@@ -55,7 +54,7 @@
       "read_only": false
     }
   ],
-  "hassio_role": "default",
+  "hassio_role": "backup",
   "homeassistant_api": false,
   "udev": true,
   "ports": {

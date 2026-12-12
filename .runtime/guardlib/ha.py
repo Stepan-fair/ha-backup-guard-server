@@ -89,6 +89,49 @@ class LocalAPI:
         with self._request("GET", "/backups/" + check_slug(slug) + "/download?location=.local", None) as stream:
             yield stream
 
+    @contextmanager
+    def read_archive(self,location,slug):
+        from .native_volume import _NAME
+        require(_NAME.fullmatch(location) and not location.startswith('.'),'invalid_ha_route')
+        path='/backups/'+check_slug(slug)+'/download?location='+location
+        with self._request('GET',path,None) as response:
+            yield response
+
+    def send_archive(self,location,record,stream):
+        """One bounded multipart upload. Never retry a POST on an ambiguous result."""
+        import secrets
+        from .native_volume import _NAME
+        validate_record(record)
+        require(_NAME.fullmatch(location) and JOB_NAME.fullmatch(record['name']),'invalid_ha_route')
+        boundary=secrets.token_hex(32)
+        filename='guard-'+secrets.token_hex(24)+'.tar'
+        prefix=(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{filename}"\r\n'
+                'Content-Type: application/x-tar\r\n\r\n').encode('ascii')
+        suffix=f'\r\n--{boundary}--\r\n'.encode('ascii')
+        connection=http.client.HTTPConnection('supervisor',timeout=120)
+        try:
+            path='/backups/new/upload?location='+location+'&filename='+filename
+            connection.putrequest('POST',path)
+            connection.putheader('Authorization','Bearer '+self._token)
+            connection.putheader('Content-Type','multipart/form-data; boundary='+boundary)
+            connection.putheader('Content-Length',str(len(prefix)+record['bytes']+len(suffix)))
+            connection.endheaders()
+            connection.send(prefix)
+            left=record['bytes']
+            while left:
+                block=stream.read(min(left,256*1024))
+                require(block and len(block)<=left,'local_changed')
+                connection.send(block)
+                left-=len(block)
+            require(not stream.read(1),'local_changed')
+            connection.send(suffix)
+            response=connection.getresponse()
+            require(response.status==200,'supervisor_rejected')
+            reply=_decode(response.read(LIMIT+1))
+            require(reply.get('result')=='ok' and reply.get('data')=={'slug':record['slug']},'supervisor_rejected')
+        finally:
+            connection.close()
+
     def download_range(self, slug, start, size, total):
         """Read only an exact range of the encrypted local file, without retries."""
         slug = check_slug(slug)

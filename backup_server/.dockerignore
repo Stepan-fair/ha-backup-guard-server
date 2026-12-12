@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!guardlib/
+!guardlib/*.py
+!guardlib/web/
+!guardlib/web/*.js
+!guardlib/web/*.html
+!guardlib/web/*.css

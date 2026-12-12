@@ -1,11 +1,11 @@
 {
   "role": "server",
   "app_folder": "backup_server",
-  "version": "0.3.0-rc.1",
-  "source_commit": "e71c19df89f62568a490614fa270a4fbd4057e76",
+  "version": "0.3.0-rc.2",
   "source_repository": "https://github.com/Stepan-fair/ha-backup-guard-server",
-  "source_release": "https://github.com/Stepan-fair/ha-backup-guard-server/releases/tag/v0.3.0-rc.1",
-  "image_manifest": "sha256:fa85c27fd44eff36a5ae34b2053489a44054e56d3015580a8203bfea5246f52b",
   "source_directory": ".runtime",
-  "source_asset_sha256": "990a46508bc2cfa0096106d7cf87b83ce82dc8c20114997687e44dc1627e085f"
+  "base_source_commit": "e71c19df89f62568a490614fa270a4fbd4057e76",
+  "base_image_manifest": "sha256:fa85c27fd44eff36a5ae34b2053489a44054e56d3015580a8203bfea5246f52b",
+  "base_source_asset_sha256": "990a46508bc2cfa0096106d7cf87b83ce82dc8c20114997687e44dc1627e085f",
+  "base_source_release": "https://github.com/Stepan-fair/ha-backup-guard-server/releases/tag/v0.3.0-rc.1"
 }

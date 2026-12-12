@@ -88,7 +88,10 @@ class NativeRuntime:
             job=enrollment['job']
             require(job['instance_sha256']==binding['source_instance'],'pair_binding_changed')
             # Resume the first setup backup through the ordinary verified workflow.
-            journal.put(pending={'phase':'create','job':job},first_seen=int(time.time()))
+            from .policy import local_time
+            from datetime import datetime
+            day=local_time(datetime.fromisoformat(job['started']).timestamp(),policy).date().isoformat()
+            journal.put(pending={'phase':'create','job':job},first_seen=int(time.time()),day=day)
         commands=queue.Queue(8);entry.update(worker=worker,pump=pump,approval=approval,commands=commands,blobs=blobs)
         self.stack.callback(pump.close)
         delay=181 if journal.get('sent')['lease'] else 0
@@ -99,9 +102,14 @@ class NativeRuntime:
 
     def server(self,pair,journal,api,root,volume,settings):
         binding=pair['binding']
-        store=ArchiveStore(root,binding['pair_id'],binding['source_instance'],settings['budget_bytes'],
-            settings['reserve_bytes'],private_staging=True,client_budget_bytes=pair['quota_bytes'],
-            calendar_timezone=settings['timezone'],recover_pruning=False)
+        if settings.get('backend')=='location':
+            from .location_store import LocationStore
+            store=LocationStore(root,binding['pair_id'],binding['source_instance'],volume,
+                settings['budget_bytes'],settings['reserve_bytes'],pair['quota_bytes'])
+        else:
+            store=ArchiveStore(root,binding['pair_id'],binding['source_instance'],settings['budget_bytes'],
+                settings['reserve_bytes'],private_staging=True,client_budget_bytes=pair['quota_bytes'],
+                calendar_timezone=settings['timezone'],recover_pruning=False)
         entry=self.peer(pair,journal,api);transport=entry['transport']
         approval=RestoreApproval(journal.root,pair['peer_public_key'],binding)
         channel=ReceiverChannel(journal,binding,pair['peer_public_key'])

@@ -14,3 +14,16 @@ assert config==upstream, 'The role, permissions, mounts, version or runtime chan
 assert config['environment']=={'GUARD_ROLE':release['role']}
 assert config['version']==release['version']
 print('PASS: one application, audited runtime and permission contract preserved')
+
+role_dir = apps[0].parent
+assert 'image' not in config
+assert (role_dir/'Dockerfile').read_text() == (
+    'FROM ghcr.io/stepan-fair/ha-backup-guard@'+release['base_image_manifest']+'\n'
+    'COPY guardlib /app/guardlib\n')
+def sources(folder):
+    return {path.relative_to(folder):path.read_bytes() for path in folder.rglob('*')
+            if path.is_file() and path.suffix in ('.py','.html','.js','.css')}
+assert sources(role_dir/'guardlib') == sources(root/'.runtime'/'guardlib')
+assert config['hassio_role']=='backup'
+assert not any(config[k] for k in ('host_pid','host_network','host_dbus','docker_api'))
+print('PASS: digest, packaged code, permission scope')

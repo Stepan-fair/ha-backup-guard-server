@@ -23,3 +23,10 @@ jobs:
           tar -xzf "$RUNNER_TEMP/guard-tools/gitleaks.tar.gz" -C "$RUNNER_TEMP/guard-tools" gitleaks
           "$RUNNER_TEMP/guard-tools/gitleaks" git . --log-opts=--all --redact --no-banner
           "$RUNNER_TEMP/guard-tools/gitleaks" dir . --redact --no-banner
+
+      - name: Build exact app and run regression tests offline
+        run: |
+          set -eu
+          node --check backup_server/guardlib/web/app.js
+          docker build --network=none --tag guard-check backup_server
+          docker run --rm --network none --memory 384m --pids-limit 96 --read-only --tmpfs /tmp:rw,nosuid,nodev,size=4g,mode=1777 -v "$PWD/.runtime:/check:ro" -w /check --entrypoint sh guard-check -ec 'python3 -B -m unittest discover -s tests && python3 -B -m unittest discover -s receiver'

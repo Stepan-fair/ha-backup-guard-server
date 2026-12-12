@@ -328,6 +328,9 @@ class ReceiverWorker:
             self._check_inventory(args["owned"])
             self.store.preflight(size)
             return args
+        from .location_store import LocationStore
+        if isinstance(self.store,LocationStore) and kind in {'FINAL','RELEASE'}:
+            raise GuardError('receiver_denied')
         if kind in {"VERIFY", "FINAL"}:
             return self._verify(kind, args)
         _fields(args, {"record", "challenge"} if kind == "RELEASE" else {"record"})

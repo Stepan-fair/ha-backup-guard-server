@@ -17,6 +17,7 @@ from .ha import HomeAssistant,LocalAPI,require
 from .ingress import IngressServer
 from .launcher import CONTROLLER_UID,TRANSPORT_GID,drop_controller_privileges
 from .native_engine import NativeEngine
+from .native_bootstrap import stage_healthy
 from .native_volume import NativeVolume,mount_selection
 from .network import new_wireguard_keypair,_key
 from .network_bootstrap import bootstrap_network
@@ -122,11 +123,18 @@ def _serve(role):
         if role=='server' and c['server']:
             network=c['server']['network']
             try:
-                s=c['server'];selection=mount_selection(local.http('GET','/mounts/info'),s['mount'],s['uuid'])
-                volume=NativeVolume(selection,s['uuid']);stack.callback(volume.close)
-                anchor=PinnedTree(volume.fd);stack.callback(anchor.close)
-                root=anchor.private(('.backup-guard-v1',c['id']),CONTROLLER_UID,TRANSPORT_GID)
-                volume.check()
+                s=c['server']
+                if s.get('backend')=='location':
+                    from .location_store import Location
+                    volume=Location(local,s['mount'],s['uuid'])
+                    root=ROOT
+                else:
+                    from .native_volume import discover_shares
+                    selection=mount_selection(discover_shares(),s['mount'],s['uuid'])
+                    volume=NativeVolume(selection,s['uuid']);stack.callback(volume.close)
+                    anchor=PinnedTree(volume.fd);stack.callback(anchor.close)
+                    root=anchor.private(('.backup-guard-v1',c['id']),CONTROLLER_UID,TRANSPORT_GID)
+                    volume.check()
             except Exception:
                 startup_issue='Ожидается выбранный HDD. Запись и передача остановлены; после подключения перезапустите приложение.'
                 pairs=[]
@@ -154,7 +162,9 @@ def _serve(role):
                 try:runtime.server(pair,journals[pair['binding']['pair_id']],apis[pair['binding']['pair_id']],root,volume,c['server'])
                 except (OSError,ValueError,sqlite3.DatabaseError):admin.issue='Архив клиента недоступен. Его передача остановлена; проверьте HDD.'
             else:runtime.client(pair,journal,apis[pair['binding']['pair_id']],ha,local,c['policy'],config)
-        if role=='server' and root is not None:
+        if role=='server' and root is not None and c['server'].get('backend')=='location':
+            admin.stores={k:v['store'] for k,v in runtime.peers.items()}
+        elif role=='server' and root is not None:
             admin.volume=volume
             for pair_id,entry in registry.history().items():
                 if pair_id in runtime.peers:admin.stores[pair_id]=runtime.peers[pair_id]['store']
@@ -178,7 +188,8 @@ def _serve(role):
         # Never publish this port. Ingress itself also checks TCP peer and admin.
         http=IngressServer(('0.0.0.0',8099),admin.status,admin.action,download=admin.downloads.open)
         ui=threading.Thread(target=http.serve_forever,daemon=True);ui.start()
-        while not stop.wait(1):
+        while not stop.wait(0.20):
+            require(stage_healthy(), 'stage_pressure')
             require(ui.is_alive() and worker.is_alive() and runtime.alive(),'worker_stopped')
             if pairs:require(engine.poll() is None,'engine_stopped')
     finally:
@@ -192,8 +203,16 @@ def _serve(role):
 
 def main():
     try:_serve(os.environ.get('GUARD_ROLE'))
-    except Exception:
-        print('Backup Guard: startup stopped; check configuration and protected storage.',file=sys.stderr,flush=True)
+    except Exception as error:
+        # Never log exception values, environment, paths, or request data.
+        import traceback
+        frame = traceback.extract_tb(error.__traceback__)[-1]
+        part = Path(frame.filename).stem
+        if part not in {'native_bootstrap','native_app','native_engine','launcher','configuration',
+                        'orchestration','admin','state','native_volume','transport','ha','policy'}:
+            part = 'runtime'
+        print(f'Backup Guard: startup stopped ({part} L{frame.lineno}). '
+              'Check private storage, free memory and configuration.',file=sys.stderr,flush=True)
         raise SystemExit(70) from None
 
 

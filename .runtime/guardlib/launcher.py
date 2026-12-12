@@ -159,6 +159,7 @@ def drop_controller_privileges(controller_uid=CONTROLLER_UID):
 def _isolated_child(parent_pid, jail, identity, mode, *, engine_fd=None):
     libc = ctypes.CDLL(None, use_errno=True)
     if engine_fd is not None:
+        import resource
         import fcntl
         info = os.fstat(engine_fd)
         if (engine_fd < 3 or not stat.S_ISREG(info.st_mode) or info.st_uid != 0
@@ -178,6 +179,9 @@ def _isolated_child(parent_pid, jail, identity, mode, *, engine_fd=None):
         os.chdir("/")
     finally:
         os.close(descriptor)
+    if engine_fd is not None:
+        limit = 32 * 1024**2
+        resource.setrlimit(resource.RLIMIT_FSIZE, (limit, limit))
     _drop_privileges(libc, ENGINE_UID)
     _prctl(libc, 1, 9)  # Best-effort PR_SET_PDEATHSIG, subject to signal permissions.
     if os.getppid() != parent_pid:

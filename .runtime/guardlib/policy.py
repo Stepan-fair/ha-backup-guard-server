@@ -3,7 +3,7 @@ from datetime import datetime,timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 DEFAULT_POLICY=dict(timezone='UTC',hour=5,minute=0,keep_local=2,
-    max_backup_bytes=32*1024**3,source_reserve_bytes=3*1024**3,
+    max_backup_bytes=32*10**9,source_reserve_bytes=3*10**9,
     enable_creation=False,enable_pruning=False)
 
 

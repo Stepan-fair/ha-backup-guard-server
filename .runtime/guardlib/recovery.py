@@ -65,7 +65,13 @@ class VolumeWatch:
             if self.current is not None:self.current.check();return
         except (OSError,ValueError):pass
         s=self.settings
-        path=mount_selection(self.local.http('GET','/mounts/info'),s['mount'],s['uuid'])
+        if s.get('backend')=='location':
+            from .location_store import Location
+            Location(self.local,s['mount'],s['uuid'])
+            self.rebootstrap.request()
+            return
+        from .native_volume import discover_shares
+        path=mount_selection(discover_shares(),s['mount'],s['uuid'])
         # A returning expected disk causes a normal app restart. No privileged
         # process or remote command remains to remount or relaunch transport.
         with NativeVolume(path,s['uuid']) as volume:volume.check()

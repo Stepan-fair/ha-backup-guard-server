@@ -17,7 +17,7 @@ class StageIdentity:
 
 def validate_mount(mountinfo: str, capacity: int) -> tuple[int, int]:
     """Reject overlays, aliases, ordinary disk and unbounded temporary storage."""
-    if type(capacity) is not int or not 32 * 1024**2 <= capacity <= 128 * 1024**2:
+    if type(capacity) is not int or not 32 * 1024**2 <= capacity:
         raise ValueError('Unsafe staging capacity')
     matches = []
     for line in mountinfo.splitlines():
@@ -31,11 +31,24 @@ def validate_mount(mountinfo: str, capacity: int) -> tuple[int, int]:
         separator = fields.index('-')
         major, minor = (int(value) for value in fields[2].split(':'))
         safe = {'rw', 'nosuid', 'nodev', 'noexec'} <= set(fields[5].split(','))
+        # Supervisor mounts a private tmpfs without size= (kernel default).
+        # Only accept this exact mount shape for the monitored large variant.
+        if capacity > 128 * 1024**2 and not (
+                separator == 6 and fields[separator+1:] == ['tmpfs','tmpfs','rw']
+                and set(fields[5].split(',')) <= {'rw','nosuid','nodev','noexec','relatime','noatime'}):
+            raise ValueError
         if fields[3] != '/' or fields[separator + 1] != 'tmpfs' or not safe or min(major, minor) < 0:
             raise ValueError
     except (ValueError, IndexError):
         raise ValueError('Unsafe staging mount') from None
     return major, minor
+
+
+def stage_healthy():
+    """An independent pressure tripwire, including engine journals and indexes."""
+    fs = os.statvfs('/dev/shm')
+    return ((fs.f_blocks - fs.f_bfree) * fs.f_frsize < 112 * 1024**2
+            and fs.f_bavail * fs.f_frsize >= 4 * 1024**2)
 
 
 def stage_identity(path: Path = Path('/dev/shm')) -> StageIdentity:

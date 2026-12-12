@@ -20,4 +20,4 @@ class PackageTests(unittest.TestCase):
                 self.assertNotIn('ports',c);self.assertEqual(c['map'],[{'type':'backup','read_only':True}])
             else:
                 self.assertEqual(c['ports'],{'22000/tcp':None,'51820/udp':None})
-                self.assertEqual(c['map'],[{'type':'share','read_only':False}]);self.assertEqual(c['hassio_role'],'default')
+                self.assertEqual(c['map'],[{'type':'share','read_only':False}]);self.assertEqual(c['hassio_role'],'backup')

@@ -51,6 +51,11 @@ def number(value):
     if type(value) is not int or not 1<=value<=10**7:raise ValueError('Invalid size')
     return value*GB
 
+def space_hint(path):
+    try:return f'Свободно сейчас {shutil.disk_usage(path).free / GB:.1f} ГБ. '
+    except OSError:return ''
+
+
 def progress_text(progress):
     if not progress:return ''
     done,total=progress['confirmed_bytes'],progress['total_bytes']
@@ -117,14 +122,14 @@ class Admin:
 
     def _server_view(self,r,c):
         if c['server'] is None or self.view=='settings':
-            choices=[dict(value=m['name'],label=m['name']) for m in self.mounts]
+            choices=[dict(value=m['name'],label=m['name']+(' · резервные копии HA' if m['usage']=='backup' else ' · ext4 /share')) for m in self.mounts]
             r['forms'].append(form('configure_server','Настройка сервера','Сохранить настройки',[
-                field('mount','Зарегистрированный локальный диск',choices=choices),
+                field('mount','Хранилище HA или раздел ext4',choices=choices),
                 field('budget_gb','Общий бюджет копий, ГБ',1000,'number'),
-                field('reserve_gb','Свободный резерв диска, ГБ',50,'number'),
+                field('reserve_gb','Резерв свободного места, ГБ',50,'number',help=space_hint('/data')+'Для резервных копий HA этот объём также должен оставаться свободным на системном диске после сборки файла.'),
                 field('timezone','Часовой пояс календарных копий','UTC'),
                 field('mode','Способ соединения','wireguard',choices=[dict(value='wireguard',label='WireGuard — UDP'),dict(value='direct',label='Прямое шифрованное соединение — TCP')]),
-                field('server_host','Домен или публичный IP сервера'),
+                field('server_host','Адрес сервера со стороны клиента (домен или IP без https:// и порта)'),
                 field('port','Внешний порт (UDP: 51820; TCP: 22000)',51820,'number'),
                 field('subnet','Подсеть WireGuard','10.203.248.0/24',help='Не должна совпадать с домашними сетями.'),
                 field('mtu','WireGuard MTU',1420,'number'),field('keepalive','WireGuard keepalive, секунд',25,'number')]))
@@ -136,7 +141,7 @@ class Admin:
                     if item['key'] in values:item['value']=values[item['key']]
                 r['forms'][-1]['action']='reconfigure_server'
                 fields.append(field('confirmed','Отключить прежние сопряжения и приглашения; сохранить все архивы. После перезапуска подключу клиентов заново.',False,'checkbox'))
-            r['message']=self.issue or 'Сначала добавьте HDD в Home Assistant как локальный диск общего доступа. Форматирование здесь не выполняется.'
+            r['message']=self.issue or ('Выберите хранилище. Для режима резервных копий HA нужен уже существующий зашифрованный архив. Укажите резерв свободного места для SSD и бюджета. В этом режиме автоматическое удаление отключено.' if choices else 'Нет доступного раздела. Смонтируйте ext4 в /share либо сохраните первую зашифрованную копию на отдельном диске через HA и обновите состояние.')
             return
         s=c['server'];mode=s['network']['mode']
         r['actions'].append({'action':'settings','label':'Изменить параметры сервера'})
@@ -154,10 +159,18 @@ class Admin:
             r['clients'].append(dict(id=pair_id,label=pair['label'],revoked=entry['revoked'],message=message,running=peer is not None))
         r['forms'].append(form('invite','Добавить клиент','Создать приглашение',[
             field('label','Название клиента'),field('quota_gb','Квота клиента, ГБ',250,'number'),
-            field('max_gb','Максимальный размер одной копии, ГБ',32,'number'),
+            field('max_gb','Максимальный размер одной копии, ГБ',1 if s.get('backend')=='location' else 32,'number'),
             field('keep_local','Постоянных копий на клиенте',2,'number',min=1,max=2,
-                  help='2 — обычный режим. 1 — при нехватке места допускается удалить единственную локальную копию после свежей проверки HDD и подтверждённого восстановления.')]))
+                  help='В режиме HA новые задания остановятся после дополнительной копии. Удаление недоступно.' if s.get('backend')=='location' else '2 — обычный режим. 1 — при нехватке места допускается удалить единственную локальную копию после свежей проверки HDD и подтверждённого восстановления.')]))
         r['forms'].append(form('confirm','Ответ нового клиента','Подтвердить клиента',[field('code','Код ответа','','textarea')]))
+        if s.get('backend')=='location':
+            r['message']+=' Режим HA без удаления. Скачивайте файлы в разделе резервных копий HA. Физическое место на HDD контролируйте отдельно.'
+            for entry in r['clients']:
+                store=self.stores.get(entry['id'])
+                if store and store.receipts():
+                    last=store.receipts()[-1]
+                    entry['message']+=f" Проверено на хранилище HA · {last['slug']} · {last['date']} · {last['bytes']} байт."
+            return
         r['forms'].append(form('import_restore','Подтвердить испытанное восстановление','Принять подтверждение',[field('code','Код из клиента после реального восстановления','','textarea')]))
         available=[]
         for pair_id,store in self.stores.items():
@@ -187,7 +200,7 @@ class Admin:
                 field('timezone','Часовой пояс',p['timezone']),field('hour','Час запуска',p['hour'],'number',min=0,max=23),
                 field('minute','Минута запуска',p['minute'],'number',min=0,max=59),
                 field('max_gb','Максимальный размер копии, ГБ',p['max_backup_bytes']//GB,'number'),
-                field('reserve_gb','Свободный резерв на клиенте, ГБ',p['source_reserve_bytes']//GB,'number'),
+                field('reserve_gb','Свободный резерв на клиенте, ГБ',p['source_reserve_bytes']//GB,'number',help=space_hint('/backup')+'Проверьте размер последней копии в Настройки → Система → Резервные копии. Сумма максимума и резерва должна помещаться на диске.'),
                 field('enable_creation','Автоматически создавать копии',p['enable_creation'],'checkbox'),
                 field('enable_pruning','Удалять старые локальные копии после подтверждённого восстановления',p['enable_pruning'],'checkbox')]))
         if e is None:
@@ -218,6 +231,8 @@ class Admin:
                     if incident.get('overdue'):r['message']+=' Более 36 часов нет свежей проверенной копии.'
                 r['message']+=progress_text(self.runtime.progress(pair['binding']['pair_id']))
                 if owned:
+                    last=owned[-1]['record']
+                    r['message']+=f" Последний архив · {last['slug']} · {last['date']} · {last['bytes']} байт."
                     choices=[dict(value=i['record']['sha256'],label=i['record']['date']+' · '+i['record']['slug']) for i in owned]
                     r['forms'].append(form('accept_restore','Результат пробного восстановления','Записать подтверждение',[
                         field('sha256','Копия, восстановленная в отдельной тестовой системе',choices=choices),
@@ -247,13 +262,22 @@ class Admin:
                     try:self.local.http('POST','/addons/self/restart')
                     except Exception:self.restarting=False;raise
                 return self.enqueue(restart)
-            if c['role']=='server':return self._server_action(user,name,body,c)
-            return self._client_action(name,body,c)
+            if c['role']=='server':
+                reply=self._server_action(user,name,body,c)
+            else:
+                reply=self._client_action(name,body,c)
+            if name in ('pair','confirm','configure_server','invite'):
+                self.issue=None
+            return reply
 
     def _mounts(self):
-        info=self.local.http('GET','/mounts/info')
+        from .native_volume import discover_shares
+        from .location_store import locations
+        info=discover_shares()
         self.mounts=[m for m in info.get('mounts',[]) if type(m) is dict and m.get('type')=='disk'
                      and m.get('usage')=='share' and m.get('filesystem')=='ext4']
+        for target,witness in locations(self.local).items():
+            self.mounts.append(dict(name=target,usage='backup',uuid=witness))
 
     def _server_action(self,user,name,b,c):
         if name in ('configure_server','reconfigure_server'):
@@ -268,9 +292,14 @@ class Admin:
             if raw['mode']=='wireguard':raw.update({k:b[k] for k in ('subnet','mtu','keepalive')})
             settings=dict(network=validate_network(raw,'server'),mount=b['mount'],uuid=matches[0]['uuid'],
                 budget_bytes=number(b['budget_gb']),reserve_bytes=number(b['reserve_gb']),timezone=b['timezone'])
+            if matches[0]['usage']=='backup':settings['backend']='location'
             validate_server(settings)
             from .native_volume import mount_selection,NativeVolume
-            with NativeVolume(mount_selection({'mounts':self.mounts},settings['mount'],settings['uuid']),settings['uuid']) as volume:volume.check()
+            if settings.get('backend')=='location':
+                from .location_store import Location
+                Location(self.local,settings['mount'],settings['uuid'])
+            else:
+                with NativeVolume(mount_selection({'mounts':self.mounts},settings['mount'],settings['uuid']),settings['uuid']) as volume:volume.check()
             if name=='reconfigure_server':
                 require(settings['uuid']==c['server']['uuid'],'volume_unavailable')
                 if self.runtime:
@@ -278,7 +307,7 @@ class Admin:
                 self.registry.reset_connections(settings['budget_bytes'])
             self.config.update(server=settings)
             self.configuration_changed=True
-            return {'message':'Сохранено. Перезапустите приложение. Пробросьте на роутере только порт выбранного режима; порт управления не открывайте.'}
+            return {'message':'Сохранено. Перезапустите приложение. В HA укажите порт выбранного режима. В частной сети внешний проброс не нужен. Управление наружу не открывайте.'}
         require(self.registry is not None,'unconfigured')
         if name in ('pause','resume','recheck'):
             exact(b,('pair_id',));require(not self.registry.history()[b['pair_id']]['revoked'],'client_revoked')
@@ -310,7 +339,7 @@ class Admin:
             return {'message':'Передайте приглашение только администратору нужного клиента. Срок — 15 минут.','code':raw.decode()}
         if name=='confirm':
             exact(b,('code',));require(type(b['code']) is str,'invalid_code')
-            self.registry.confirm(b['code'].encode())
+            self.registry.confirm(b['code'].strip().encode())
             return {'message':'Клиент зарегистрирован. Перезапустите Server и Client, чтобы начать передачу.'}
         if name=='revoke':
             exact(b,('pair_id',));self.registry.revoke(b['pair_id'])
@@ -319,6 +348,7 @@ class Admin:
                 except Exception:self.stop.set();raise
             return {'message':'Приём от клиента остановлен. Архивы сохранены. Перезапустите сервер для удаления сетевого сопряжения.'}
         if name=='import_restore':
+            require(c['server'].get('backend')!='location','receiver_denied')
             exact(b,('code',));require(type(b['code']) is str and len(b['code'])<=16384,'invalid_code')
             raw=b['code'].encode();body=json.loads(raw);pair_id=body.get('body',{}).get('binding',{}).get('pair_id')
             require(self.runtime is not None and pair_id in self.runtime.peers,'unknown_client')
@@ -365,7 +395,7 @@ class Admin:
                    max_backup_bytes=number(b['max_gb']),source_reserve_bytes=number(b['reserve_gb']))
             validate_policy(p)
             if c['pair'] is not None:require(p['max_backup_bytes']<=c['pair']['max_backup_bytes'],'maximum_exceeds_server')
-            self.config.update(policy=p);self.view='main'
+            self.config.update(policy=p);self.view='main';self.issue=None
             return {'message':'Настройки сохранены. Для уже работающего клиента перезапустите приложение.'}
         if name=='prepare':
             exact(b,('recovery_saved',));require(b['recovery_saved'] is True and c['enrollment'] is None,'invalid_enrollment')
@@ -383,7 +413,7 @@ class Admin:
         if name=='pair':
             exact(b,('code',));require(type(b['code']) is str and c['pair'] is None,'invalid_pair')
             e=c['enrollment'];require(e and e['instance_sha256'],'enrollment_incomplete')
-            now=int(datetime.now(timezone.utc).timestamp());raw=b['code'].encode();offer=read_invitation(raw,now=now)
+            now=int(datetime.now(timezone.utc).timestamp());raw=b['code'].strip().encode();offer=read_invitation(raw,now=now)
             client=dict(self._identity(self.journal.signer,offer['network']['mode']),instance_sha256=e['instance_sha256'],epoch=self.journal.epoch)
             metadata=self.ha.find_job(e['job'],verify_job=False)
             require(metadata['bytes']<=offer['max_backup_bytes'],'actual_backup_too_large')
@@ -394,7 +424,16 @@ class Admin:
         require(c['pair'] is not None and self.runtime is not None,'unpaired')
         pair_id=c['pair']['binding']['pair_id'];peer=self.runtime.peers[pair_id]
         if name in ('pause','resume','create_now','recheck'):
-            exact(b,());self.runtime.command(pair_id,name);return {'message':'Команда принята.'}
+            exact(b,())
+            if name=='create_now':
+                from .policy import due
+                if not due(datetime.now(timezone.utc).timestamp(),peer['journal'].get('day'),
+                           c['policy'],manual=True):
+                    return {'message':'Проверьте расписание. Создание выключено или сегодня уже была попытка.'}
+                if peer['journal'].get('pending') or peer['journal'].get('paused'):
+                    return {'message':'Есть незавершённое задание или включена пауза.'}
+            self.runtime.command(pair_id,name)
+            return {'message':'Команда принята.'}
         if name=='accept_restore':
             exact(b,('sha256','restored'));require(b['restored'] is True,'restore_not_confirmed')
             records=[i['record'] for i in self.journal.get('owned')]

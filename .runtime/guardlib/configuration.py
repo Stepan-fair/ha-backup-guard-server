@@ -25,7 +25,8 @@ def initial(role):
 
 
 def validate_server(value):
-    if type(value) is not dict or value.keys()!={'network','mount','uuid','budget_bytes','reserve_bytes','timezone'}:
+    if (type(value) is not dict or (value.keys()-{'backend'})!={'network','mount','uuid','budget_bytes','reserve_bytes','timezone'}
+            or value.get('backend','share') not in ('share','location')):
         raise ValueError('Invalid server settings')
     canonical_network(value['network'])
     if (value['network']['role']!='server' or type(value['mount']) is not str

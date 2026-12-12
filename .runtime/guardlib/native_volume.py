@@ -10,6 +10,27 @@ _NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}')
 _UUID = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
 
 
+def discover_shares():
+    """The backup API role cannot enumerate /mounts. Inspect actual kernel mounts."""
+    result=[]
+    rows=Path('/proc/self/mountinfo').read_text(encoding='ascii').splitlines()
+    for line in rows:
+        fields=line.split()
+        if len(fields)<10 or ' - ext4 ' not in line:continue
+        path=Path(fields[4])
+        if path.parent!=Path('/share') or not _NAME.fullmatch(path.name):continue
+        try:
+            device=fields[2]
+            if not re.fullmatch('[0-9]+:[0-9]+',device):continue
+            udev=(Path('/run/udev/data')/('b'+device)).read_text().splitlines()
+            uuid,=[l[13:] for l in udev if l.startswith('E:ID_FS_UUID=')]
+            with NativeVolume(path,uuid):pass
+            result.append(dict(name=path.name,type='disk',usage='share',filesystem='ext4',
+                               user_path=str(path),uuid=uuid))
+        except (OSError,ValueError):continue
+    return {'mounts':result}
+
+
 def mount_selection(info, name, uuid) -> Path:
     if (type(name) is not str or not _NAME.fullmatch(name) or type(uuid) is not str
             or not _UUID.fullmatch(uuid) or type(info) is not dict or type(info.get('mounts')) is not list):
