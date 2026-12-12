@@ -22,7 +22,7 @@ class IngressTests(unittest.TestCase):
             lambda user,body:self.calls.append((user,body)) or {'ok':True},trusted_peer='127.0.0.1')
         self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start()
         self.addCleanup(self.server.server_close);self.addCleanup(self.server.shutdown)
-        self.headers={'Remote-User-Id':'a'*32,'Remote-User-Groups':'system-admin'}
+        self.headers={'X-Remote-User-Id':'a'*32,'X-Remote-User-Groups':'system-admin'}
 
     def request(self,path,method='GET',body=None,headers=None):
         c=http.client.HTTPConnection(*self.server.server_address,timeout=3)
@@ -32,7 +32,7 @@ class IngressTests(unittest.TestCase):
         finally:c.close()
 
     def test_requires_supervisor_tcp_peer_and_admin_not_forwarded_headers(self):
-        for headers in ({},dict(self.headers,**{'Remote-User-Groups':'system-users'}),
+        for headers in ({},{'Remote-User-Id':'a'*32,'Remote-User-Groups':'system-admin'},dict(self.headers,**{'X-Remote-User-Groups':'system-users'}),
                         {'X-Forwarded-For':'172.30.32.2',**self.headers}):
             if 'X-Forwarded-For' in headers:self.server.trusted_peer='172.30.32.2'
             self.assertEqual(self.request('/api/state',headers=headers)[0],403)
@@ -46,7 +46,7 @@ class IngressTests(unittest.TestCase):
         h=dict(self.headers,**{'Content-Type':'application/json','X-Backup-Guard-CSRF':token})
         self.assertEqual(self.request('/api/action','POST',body,h)[0],200)
         self.assertEqual(self.calls,[('a'*32,{'action':'pause'})])
-        for changed in (dict(h,**{'Remote-User-Id':'b'*32}),dict(h,**{'Content-Type':'text/plain'}),
+        for changed in (dict(h,**{'X-Remote-User-Id':'b'*32}),dict(h,**{'Content-Type':'text/plain'}),
                         dict(h,**{'X-Backup-Guard-CSRF':'bad'})):
             self.assertEqual(self.request('/api/action','POST',body,changed)[0],403)
         self.assertEqual(len(self.calls),1)
@@ -81,7 +81,7 @@ class IngressTests(unittest.TestCase):
         self.addCleanup(tickets.close);self.server.download=tickets.open
         path='/'+tickets.link('a'*32)
         self.assertEqual(self.request(path)[0],403)
-        other=dict(self.headers,**{'Remote-User-Id':'b'*32})
+        other=dict(self.headers,**{'X-Remote-User-Id':'b'*32})
         self.assertEqual(self.request(path,headers=other)[0],409)
         status,h,body=self.request(path,headers=dict(self.headers,Range='bytes=3-5'))
         self.assertEqual((status,body),(206,b'345'))

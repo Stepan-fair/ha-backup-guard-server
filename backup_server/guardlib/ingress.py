@@ -1,6 +1,6 @@
 """Bounded admin-only Supervisor Ingress; no published management listener.
 
-Supervisor strips remote-user headers and adds its authenticated user's groups.
+Supervisor strips X-Remote-User headers and adds its authenticated user's groups.
 Trust requires BOTH its actual TCP address and the system-admin group. Forwarded
 addresses, Host, Origin and X-Ingress-Path never grant authority or enter HTML.
 """
@@ -94,7 +94,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def user(self):
         if self.client_address[0]!=self.server.trusted_peer:return None
-        user,groups=self.one('Remote-User-Id'),self.one('Remote-User-Groups')
+        user,groups=self.one('X-Remote-User-Id'),self.one('X-Remote-User-Groups')
         if (type(user) is not str or not re.fullmatch('[a-f0-9]{32}',user)
                 or type(groups) is not str or len(groups)>256
                 or 'system-admin' not in groups.split(',')):return None
