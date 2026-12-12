@@ -22,6 +22,8 @@ from .downloads import Downloads
 
 GB=10**9
 MESSAGES={
+    'actual_backup_too_large':'Архив превышает лимит. Увеличьте максимум на Server, перенесите код в настройки Client и перезапустите оба приложения. Существующую копию не удаляйте.',
+    'invalid_limit':'Проверьте размер, квоту, выбранного клиента и срок действия кода. Уменьшение максимума здесь недоступно.',
     'source_full':'Недостаточно места на клиенте для копии и свободного резерва. Уменьшите допустимый размер копии только если он действительно меньше, либо освободите место.',
     'receiver_full':'Недостаточно выделенного места на сервере. Новые задания остановлены; история сохранена.',
     'unsafe_ha_settings':'Проверьте настройки копий HA: шифрование, локальный агент, без удаления, расписание «Никогда», HA с базой, все приложения и SSL.',
@@ -30,7 +32,7 @@ MESSAGES={
     'ha_busy':'Home Assistant выполняет другую операцию с резервными копиями. Дождитесь её завершения.',
     'volume_unavailable':'Выбранный диск отсутствует или изменился. Проверьте его подключение и регистрацию в HA.',
     'pair_identity_changed':'Сохранённая личность приложения не совпадает. Передача остановлена; не удаляйте существующие копии.',
-    'local_limit':'Достигнут лимит локальных копий. Проверьте пробное восстановление и настройку удаления; новая копия пока не создаётся.',
+    'local_limit':'Локальные места заняты. Новые копии приостановлены. В режиме хранилища HA удаление недоступно. Сохраните все архивы.',
     'lease_expired':'Нет действующего подтверждения связи с сервером. Передача ожидает восстановления соединения.',
     'receiver_degraded':'Сервер остановил операции после ошибки проверки HDD. Проверьте диск и запустите повторную проверку.',
     'receiver_denied':'Сервер пока не разрешил операцию. Проверьте его состояние, квоту и подтверждение восстановления.',
@@ -163,6 +165,13 @@ class Admin:
             field('keep_local','Постоянных копий на клиенте',2,'number',min=1,max=2,
                   help='В режиме HA новые задания остановятся после дополнительной копии. Удаление недоступно.' if s.get('backend')=='location' else '2 — обычный режим. 1 — при нехватке места допускается удалить единственную локальную копию после свежей проверки HDD и подтверждённого восстановления.')]))
         r['forms'].append(form('confirm','Ответ нового клиента','Подтвердить клиента',[field('code','Код ответа','','textarea')]))
+        options=[dict(value=k,label=v['pair']['label']+' · '+str(v['pair']['max_backup_bytes']//GB)+' ГБ · '+k[-8:])
+                 for k,v in history.items() if not v['revoked'] and self.runtime and k in self.runtime.peers]
+        if options:
+            r['forms'].append(form('raise_limit','Увеличить лимит размера копии','Сохранить и получить код',[
+                field('pair_id','Клиент и текущий лимит',choices=options),
+                field('max_gb','Новый максимум, ГБ','','number',min=1,
+                      help='Не меньше текущего значения и не больше половины квоты. Укажите тот же размер для повторной выдачи кода.')] ))
         if s.get('backend')=='location':
             r['message']+=' Режим HA без удаления. Скачивайте файлы в разделе резервных копий HA. Физическое место на HDD контролируйте отдельно.'
             for entry in r['clients']:
@@ -203,6 +212,10 @@ class Admin:
                 field('reserve_gb','Свободный резерв на клиенте, ГБ',p['source_reserve_bytes']//GB,'number',help=space_hint('/backup')+'Проверьте размер последней копии в Настройки → Система → Резервные копии. Сумма максимума и резерва должна помещаться на диске.'),
                 field('enable_creation','Автоматически создавать копии',p['enable_creation'],'checkbox'),
                 field('enable_pruning','Удалять старые локальные копии после подтверждённого восстановления',p['enable_pruning'],'checkbox')]))
+        if pair and self.view=='settings':
+            r['forms'].append(form('apply_limit','Увеличить лимит без нового сопряжения','Применить лимит',[
+                field('code','Подписанный код увеличения от Server','','textarea'),
+                field('max_gb','Подтвердите новый максимум, ГБ','','number',min=1)]))
         if e is None:
             r['forms'].append(form('prepare','Первая копия','Подготовить первую копию',[
                 field('recovery_saved','Я сохранил аварийный комплект текущих копий отдельно от HA',False,'checkbox')]))
@@ -230,9 +243,14 @@ class Admin:
                     if reason:r['message']=MESSAGES.get(reason,'Операция приостановлена. Проверьте уведомления Home Assistant и состояние сервера.')
                     if incident.get('overdue'):r['message']+=' Более 36 часов нет свежей проверенной копии.'
                 r['message']+=progress_text(self.runtime.progress(pair['binding']['pair_id']))
+                if not p['enable_pruning']:
+                    slots=max(0,pair['keep_local']+1-len(owned)-int(bool(pending)))
+                    r['message']+=f' До остановки без удаления осталось заданий: {slots}.'
                 if owned:
                     last=owned[-1]['record']
                     r['message']+=f" Последний архив · {last['slug']} · {last['date']} · {last['bytes']} байт."
+                    if last['bytes']*5>=p['max_backup_bytes']*4:
+                        r['message']+=' Архив занимает не менее 80% лимита. Увеличьте максимум на Server и перенесите код в «Изменить расписание».'
                     choices=[dict(value=i['record']['sha256'],label=i['record']['date']+' · '+i['record']['slug']) for i in owned]
                     r['forms'].append(form('accept_restore','Результат пробного восстановления','Записать подтверждение',[
                         field('sha256','Копия, восстановленная в отдельной тестовой системе',choices=choices),
@@ -240,6 +258,7 @@ class Admin:
                     r['actions'].append({'action':'export_restore','label':'Копировать подтверждение для сервера'})
                 r['actions'] += [dict(action=x,label=y) for x,y in [('pause','Пауза'),('resume','Продолжить'),('create_now','Создать сейчас'),('recheck','Перепроверить HDD')]]
             r['actions'].append({'action':'settings','label':'Изменить расписание'})
+        r['forms'].sort(key=lambda f:f['action']=='reset_client')
 
     def action(self,user,body):
         try:return self._action(user,body)
@@ -341,6 +360,25 @@ class Admin:
             exact(b,('code',));require(type(b['code']) is str,'invalid_code')
             self.registry.confirm(b['code'].strip().encode())
             return {'message':'Клиент зарегистрирован. Перезапустите Server и Client, чтобы начать передачу.'}
+        if name=='raise_limit':
+            from .limits import issue
+            exact(b,('pair_id','max_gb'))
+            pid=b['pair_id'];size=number(b['max_gb'])
+            peer=self.runtime.peers.get(pid) if self.runtime else None
+            require(peer is not None,'unknown_client')
+            lock=peer['worker'].work_lock
+            require(lock.acquire(blocking=False),'ha_busy')
+            try:
+                require(not peer['journal'].get('active'),'ha_busy')
+                entry=self.registry.history().get(pid)
+                require(entry and not entry['revoked'],'unknown_client')
+                try:
+                    code=issue(peer['journal'].signer,entry['pair'],size,int(datetime.now(timezone.utc).timestamp()))
+                    self.registry.raise_maximum(pid,size)
+                except ValueError:require(False,'invalid_limit')
+            finally:lock.release()
+            self.issue=None
+            return {'message':'Скопируйте код и перезапустите Server. В течение 15 минут примените код в Client → Изменить расписание и перезапустите Client.','code':code}
         if name=='revoke':
             exact(b,('pair_id',));self.registry.revoke(b['pair_id'])
             if self.runtime and b['pair_id'] in self.runtime.peers:
@@ -360,6 +398,18 @@ class Admin:
         raise ValueError('Unknown server action')
 
     def _client_action(self,name,b,c):
+        if name=='apply_limit':
+            from .limits import apply
+            exact(b,('code','max_gb'))
+            require(c['pair'] is not None and not self.busy,'unpaired')
+            try:pair=apply(c['pair'],b['code'],int(datetime.now(timezone.utc).timestamp()))
+            except ValueError:require(False,'invalid_limit')
+            size=number(b['max_gb'])
+            require(size==pair['max_backup_bytes'] and size>=c['policy']['max_backup_bytes'],'invalid_limit')
+            policy=validate_policy(dict(c['policy'],max_backup_bytes=size))
+            self.config.update(pair=pair,policy=policy)
+            self.view='main';self.issue=None
+            return {'message':'Максимум сохранён. Перезапустите Server, затем Client. Сопряжение и прежние архивы сохранены.'}
         if name=='reset_client':
             exact(b,('confirmed','fresh','recovery_saved'))
             require(b['confirmed'] is True and type(b['fresh']) is bool and type(b['recovery_saved']) is bool

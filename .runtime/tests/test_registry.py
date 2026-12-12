@@ -23,6 +23,19 @@ class RegistryTests(unittest.TestCase):
         self.clock=1002
         return reply,pair
 
+    def test_raise_limit_persists_without_rebinding(self):
+        reply,pair=self.enroll()
+        old=self.registry.confirm(reply)
+        pid=pair['binding']['pair_id']
+        self.registry.raise_maximum(pid,20*10**9)
+        self.registry.close()
+        self.registry=ClientRegistry(self.root,self.kw['receiver_id'],10**12,clock=lambda:self.clock)
+        self.assertEqual(self.registry.active(),[dict(old,max_backup_bytes=20*10**9)])
+        for size in (10**9,51*10**9):
+            with self.assertRaises(ValueError):self.registry.raise_maximum(pid,size)
+        self.registry.revoke(pid)
+        with self.assertRaises(ValueError):self.registry.raise_maximum(pid,21*10**9)
+
     def test_settings_transition_revokes_all_capabilities_and_survives_split_commit(self):
         reply,pair=self.enroll();self.registry.confirm(reply)
         previous=self.registry.history()

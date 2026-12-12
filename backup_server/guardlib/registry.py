@@ -182,6 +182,15 @@ class ClientRegistry:
             self._commit(data)
             return deepcopy(pair)
 
+    def raise_maximum(self,pair_id,size):
+        from .limits import raised
+        with self.lock:
+            data,_=self._working()
+            entry=data['clients'].get(pair_id)
+            if not entry or entry['revoked']:raise ValueError('Inactive client')
+            entry['pair']=raised(entry['pair'],'server',size)
+            self._commit(data)
+
     def revoke(self,pair_id):
         with self.lock:
             data,_=self._working()

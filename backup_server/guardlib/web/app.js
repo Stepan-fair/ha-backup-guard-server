@@ -13,7 +13,7 @@ async function action(body,button){
     $('result').replaceChildren(node('p',result.message||'Запрос принят.'));
     if(result.code){
       const t=node('textarea'),copy=node('button','Скопировать код'),hide=node('button','Скрыть код');
-      t.readOnly=true;t.value=result.code;t.setAttribute('aria-label','Код сопряжения или подтверждения');
+      t.readOnly=true;t.value=result.code;t.setAttribute('aria-label','Код сопряжения, подтверждения или изменения лимита');
       copy.onclick=async()=>{
         t.focus();t.select();
         try{await navigator.clipboard.writeText(t.value);copy.textContent='Скопировано';}
