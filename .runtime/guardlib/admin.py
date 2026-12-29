@@ -34,7 +34,7 @@ MESSAGES={
     'ha_busy':'Home Assistant выполняет другую операцию с резервными копиями. Дождитесь её завершения.',
     'volume_unavailable':'Выбранный диск отсутствует или изменился. Проверьте его подключение и регистрацию в HA.',
     'pair_identity_changed':'Сохранённая личность приложения не совпадает. Передача остановлена; не удаляйте существующие копии.',
-    'local_limit':'Локальные места заняты. Новые копии приостановлены. В режиме хранилища HA удаление недоступно. Сохраните все архивы.',
+    'local_limit':'Локальные места заняты. Проверьте подтверждение восстановления на обеих сторонах и настройку ротации.',
     'lease_expired':'Нет действующего подтверждения связи с сервером. Передача ожидает восстановления соединения.',
     'receiver_degraded':'Сервер остановил операции после ошибки проверки HDD. Проверьте диск и запустите повторную проверку.',
     'receiver_denied':'Сервер пока не разрешил операцию. Проверьте его состояние, квоту и подтверждение восстановления.',
@@ -174,7 +174,7 @@ class Admin:
                       dict(value=str(i),label=PROFILES[i]+f' · до {i+1} без удаления' if s.get('backend')=='location'
                            else PROFILES[i]+f' · локально {i} · на диске '+('3 / 4 / 3 / 4' if i==3 else '1 / 1 / 1 / 1'))
                       for i in (1,2,3)],
-                  help='В режиме HA новые задания остановятся после дополнительной копии. Удаление недоступно.' if s.get('backend')=='location' else 'На диске указаны последние / недельные / месячные / квартальные. Для экономного режима допускается удаление единственной локальной копии после подтверждения восстановления и свежей проверки HDD.')]))
+                  help='Сначала проверьте восстановление. Без подтверждения и ротации создание остановится по лимиту.' if s.get('backend')=='location' else 'На диске указаны последние / недельные / месячные / квартальные. Для экономного режима допускается удаление единственной локальной копии после подтверждения восстановления и свежей проверки HDD.')]))
         r['forms'].append(form('confirm','Ответ нового клиента','Подтвердить клиента',[field('code','Код ответа','','textarea')]))
         options=[dict(value=k,label=v['pair']['label']+' · '+str(v['pair']['max_backup_bytes']//GB)+' ГБ · '+k[-8:])
                  for k,v in history.items() if not v['revoked'] and self.runtime and k in self.runtime.peers]
@@ -184,12 +184,15 @@ class Admin:
                 field('max_gb','Новый максимум, ГБ','','number',min=1,
                       help='Не меньше текущего значения и не больше половины квоты. Укажите тот же размер для повторной выдачи кода.')] ))
         if s.get('backend')=='location':
-            r['message']+=' Режим HA без удаления. Скачивайте файлы в разделе резервных копий HA. Физическое место на HDD контролируйте отдельно.'
+            r['message']+=' Архивы доступны в резервных копиях HA. Контролируйте физический диск отдельно. Для ротации нужны проверка восстановления, согласие сервера и включение на клиенте.'
             for entry in r['clients']:
                 store=self.stores.get(entry['id'])
                 if store and store.receipts():
                     last=store.receipts()[-1]
                     entry['message']+=f" Проверено на хранилище HA · {last['slug']} · {last['date']} · {last['bytes']} байт."
+            r['forms'].append(form('import_restore','Включить календарную ротацию для одного клиента','Подтвердить ротацию',[
+                field('code','Подписанный код после реального восстановления','','textarea'),
+                field('rotate','Я проверил отдельный диск и согласен удалять вышедшие из календаря архивы этого клиента после проверки. Копии HA вне Backup Guard сохраняются.',False,'checkbox')]))
             return
         r['forms'].append(form('import_restore','Подтвердить испытанное восстановление','Принять подтверждение',[field('code','Код из клиента после реального восстановления','','textarea')]))
         available=[]
@@ -222,7 +225,7 @@ class Admin:
                 field('max_gb','Максимальный размер копии, ГБ',p['max_backup_bytes']//GB,'number'),
                 field('reserve_gb','Свободный резерв на клиенте, ГБ',p['source_reserve_bytes']//GB,'number',help=space_hint('/backup')+'Проверьте размер последней копии в Настройки → Система → Резервные копии. Сумма максимума и резерва должна помещаться на диске.'),
                 field('enable_creation','Автоматически создавать копии',p['enable_creation'],'checkbox'),
-                field('enable_pruning','Удалять старые локальные копии после подтверждённого восстановления',p['enable_pruning'],'checkbox')]))
+                field('enable_pruning','Ротация после проверки восстановления на обеих сторонах. Отключите накопление до 14 файлов перед включением.',p['enable_pruning'],'checkbox')]))
         if pair and self.view=='settings':
             r['forms'].append(form('hold_mode','Хранилище HA без удаления','Сохранить режим',[
                 field('hold','Накапливать до 14 архивов на обеих сторонах',p['hold'],'checkbox',
@@ -297,6 +300,8 @@ class Admin:
                 exact(body,());self.view='settings' if name=='settings' else 'main'
                 if name=='refresh' and c['role']=='server':self._mounts()
                 return {'message':'Состояние обновлено.'}
+            if name=='create_now' and self.needs_restart:
+                return {'message':'Сначала перезапустите приложение для применения настроек.'}
             if name=='restart':
                 exact(body,())
                 def restart():
@@ -411,8 +416,11 @@ class Admin:
                 except Exception:self.stop.set();raise
             return {'message':'Приём от клиента остановлен. Архивы сохранены. Перезапустите сервер для удаления сетевого сопряжения.'}
         if name=='import_restore':
-            require(c['server'].get('backend')!='location','receiver_denied')
-            exact(b,('code',));require(type(b['code']) is str and len(b['code'])<=16384,'invalid_code')
+            if c['server'].get('backend')=='location':
+                exact(b,('code','rotate'))
+                require(b['rotate'] is True,'receiver_denied')
+            else:exact(b,('code',))
+            require(type(b['code']) is str and len(b['code'])<=16384,'invalid_code')
             raw=b['code'].encode();body=json.loads(raw);pair_id=body.get('body',{}).get('binding',{}).get('pair_id')
             require(self.runtime is not None and pair_id in self.runtime.peers,'unknown_client')
             peer=self.runtime.peers[pair_id]
@@ -525,6 +533,9 @@ class Admin:
                     return {'message':'Проверьте расписание. Создание выключено или сегодня уже была попытка.'}
                 if peer['journal'].get('pending') or peer['journal'].get('paused'):
                     return {'message':'Есть незавершённое задание или включена пауза.'}
+                try:peer['worker'].channel.current()
+                except Exception:
+                    return {'message':'Нет подтверждённой связи с Server. После запуска подождите 3–4 минуты и проверьте соединение.'}
             self.runtime.command(pair_id,name)
             return {'message':'Команда принята.'}
         if name=='accept_restore':

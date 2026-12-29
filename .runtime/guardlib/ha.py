@@ -97,6 +97,24 @@ class LocalAPI:
         with self._request('GET',path,None) as response:
             yield response
 
+    def delete_archive(self,location,record,authorization):
+        """One named location only. No local, global or fallback DELETE."""
+        from .native_volume import _NAME
+        validate_record(record)
+        require(_NAME.fullmatch(location) and not location.startswith('.') and
+                JOB_NAME.fullmatch(record['name']) and callable(authorization),'invalid_ha_route')
+        path='/backups/'+check_slug(record['slug'])
+        row=self.http('GET',path+'/info')
+        attrs=row['location_attributes']
+        require(set(attrs)=={location} and attrs[location].get('protected') is True
+                and attrs[location]['size_bytes']==record['bytes']
+                and row['name']==record['name'] and row['date']==record['date']
+                and row['slug']==record['slug'],'inventory_reconciliation')
+        def check():
+            with authorization():pass
+        with self._request('DELETE',path,{'location':[location]},check) as resp:
+            require(_decode(resp.read(LIMIT+1)).get('result')=='ok','supervisor_rejected')
+
     def send_archive(self,location,record,stream):
         """One bounded multipart upload. Never retry a POST on an ambiguous result."""
         import secrets

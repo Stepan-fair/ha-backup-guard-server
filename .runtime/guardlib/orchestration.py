@@ -105,7 +105,8 @@ class NativeRuntime:
         if settings.get('backend')=='location':
             from .location_store import LocationStore
             store=LocationStore(root,binding['pair_id'],binding['source_instance'],volume,
-                settings['budget_bytes'],settings['reserve_bytes'],pair['quota_bytes'])
+                settings['budget_bytes'],settings['reserve_bytes'],pair['quota_bytes'],
+                calendar_timezone=settings['timezone'],profile=pair['keep_local'])
         else:
             store=ArchiveStore(root,binding['pair_id'],binding['source_instance'],settings['budget_bytes'],
                 settings['reserve_bytes'],private_staging=True,client_budget_bytes=pair['quota_bytes'],

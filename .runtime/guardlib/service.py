@@ -52,10 +52,12 @@ def _job_args(kind, args, instance):
         require(type(records) is list and len(records) <= (13 if args.get("hold") is True else 3), "invalid_message")
     elif kind in {"VERIFY", "FINAL"}:
         final = kind == "FINAL"
-        _fields(args, {"records", "verification_id", "challenge"} if final else {"records", "challenge"})
+        fields={"records","verification_id","challenge"} if final else {"records","challenge"}
+        if final and args.get('drain') is True:fields.add('drain')
+        _fields(args,fields)
         require(_identity(args["challenge"]), "invalid_message")
         records = args["records"]
-        require(type(records) is list and 1 <= len(records) <= (14 if kind=="VERIFY" else 4),
+        require(type(records) is list and 1 <= len(records) <= (14 if kind=="VERIFY" or args.get('drain') is True else 4),
                 "invalid_message")
         if final:
             require(_identity(args["verification_id"]) and _identity(args["challenge"]), "invalid_message")
@@ -335,8 +337,9 @@ class ReceiverWorker:
             self.store.preflight(size)
             return args
         from .location_store import LocationStore
-        if isinstance(self.store,LocationStore) and kind in {'FINAL','RELEASE'}:
-            raise GuardError('receiver_denied')
+        if isinstance(self.store,LocationStore) and kind=='FINAL':
+            require(type(args.get('records')) is list and len(args['records'])>self.keep_local,'insufficient_survivors')
+            self.store.pin_identities(self.store.receipts())
         if kind in {"VERIFY", "FINAL"}:
             return self._verify(kind, args)
         _fields(args, {"record", "challenge"} if kind == "RELEASE" else {"record"})
@@ -408,14 +411,16 @@ class ReceiverWorker:
                 "inventory_reconciliation")
 
     def _verify(self, kind, args):
-        _fields(args, {"records", "challenge"} if kind == "VERIFY" else {"records", "challenge", "verification_id"})
+        fields={"records","challenge"} if kind=="VERIFY" else {"records","challenge","verification_id"}
+        if kind=='FINAL' and args.get('drain') is True:fields.add('drain')
+        _fields(args,fields)
         records = args["records"]
-        require(type(records) is list and 1 <= len(records) <= (14 if kind=="VERIFY" else 4), "invalid_message")
+        require(type(records) is list and 1 <= len(records) <= (14 if kind=="VERIFY" or args.get('drain') is True else 4), "invalid_message")
         for record in records:
             validate_record(record)
         self._check_inventory(records)
         from .location_store import LocationStore
-        require(len(records)<=4 or isinstance(self.store,LocationStore),"invalid_message")
+        require((len(records)<=4 and 'drain' not in args) or isinstance(self.store,LocationStore),"invalid_message")
         generations = self.store.pin_identities(records)
         if kind == "VERIFY":
             self.generations = None
@@ -432,7 +437,8 @@ class ReceiverWorker:
         require(generations == self.generations, "expired_proof")
         self.generations = None
         answer = self.proof.answer(args["verification_id"], args["challenge"], records, self.clock())
-        require((len(records)==self.keep_local+1 or self.keep_local==1 and len(records)==1)
+        require((len(records)==self.keep_local+1 or self.keep_local==1 and len(records)==1
+                 or isinstance(self.store,LocationStore) and args.get('drain') is True and self.keep_local+1<len(records)<=14)
                 and all(datetime.fromisoformat(r['date'])>datetime.fromisoformat(records[0]['date'])
                         for r in records[1:]), 'insufficient_survivors')
         require(self.acceptance(self.store.receipts()) == "restore_accepted", "receiver_denied")
@@ -509,7 +515,7 @@ class SourceWorker:
             return self._advance(pending)
         owned = self.j.get("owned")
         if len(owned) >= (14 if self.hold else self.keep_local+1):
-            if not self.hold and len(owned)==self.keep_local+1 and self.pruning and self.acceptance([o["record"] for o in owned]) == "restore_accepted":
+            if not self.hold and len(owned)<=14 and self.pruning and self.acceptance([o["record"] for o in owned]) == "restore_accepted":
                 return self._prune(owned)
             return "local_limit"
         from .policy import local_time,due
@@ -620,7 +626,7 @@ class SourceWorker:
         ordered = sorted(owned, key=lambda item: datetime.fromisoformat(item["record"]["date"]))
         candidate = ordered[0]
         records = [o["record"] for o in ordered]
-        require((len(records)==self.keep_local+1 or self.keep_local==1 and len(records)==1)
+        require((self.keep_local<len(records)<=14 or self.keep_local==1 and len(records)==1)
                 and len({r['slug'] for r in records})==len(records)
                 and all(datetime.fromisoformat(r['date'])>datetime.fromisoformat(records[0]['date']) for r in records[1:]),
                 "insufficient_survivors")
@@ -634,6 +640,7 @@ class SourceWorker:
         _fields(verify, {"verification_id"})
         challenge = token()
         args = dict(records=records, challenge=challenge, verification_id=verify["verification_id"])
+        if len(records)>self.keep_local+1:args["drain"]=True
         sent = self.clock()
         answer = self.channel.rpc("FINAL", args)
         def fresh():

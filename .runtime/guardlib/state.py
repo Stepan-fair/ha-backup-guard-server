@@ -106,7 +106,7 @@ def _check_work(current):
                     re.fullmatch("[0-9a-f]{32}", intent["challenge"]), "invalid_private_state")
             validate_record(intent["record"])
             if field == "delete":
-                require(len(owned)<=4 and intent["phase"] == "intent" and any(i["record"] == intent["record"] for i in owned),
+                require(len(owned)<=14 and intent["phase"] == "intent" and any(i["record"] == intent["record"] for i in owned),
                         "invalid_private_state")
 
 

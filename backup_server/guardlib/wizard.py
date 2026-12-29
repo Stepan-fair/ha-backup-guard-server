@@ -67,7 +67,7 @@ def diagnose(c,admin):
         peer=admin.runtime.peers.get(pair['binding']['pair_id']) if pair and admin.runtime else None
         try:linked=bool(peer and peer['worker'].channel.current())
         except Exception:linked=False
-        add('Подписанное подтверждение связи',linked,'Проверьте подтверждение на Server, запуск приложений и подключение к сети.')
+        add('Подписанное подтверждение связи',linked,'После запуска подождите 3–4 минуты. Проверьте подтверждение на Server, запуск приложений и подключение к сети.')
         add('Есть проверенная копия',bool(peer and peer['journal'].get('owned')),'Дождитесь завершения передачи.')
         add('Ежедневное создание',p['enable_creation'],'Включите создание в настройках клиента и перезапустите приложение.')
         if peer and not p['enable_pruning']:

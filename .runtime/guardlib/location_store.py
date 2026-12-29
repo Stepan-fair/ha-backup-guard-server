@@ -1,7 +1,6 @@
-"""Append-only Supervisor backup location. Local data holds only staging and receipts.
+"""Supervisor archive target with receipt-scoped, opt-in calendar rotation.
 
-The backup role cannot enumerate mounts. Pin a pre-existing remote inventory
-witness, not a purported hardware UUID. Never authorize deletion in this mode.
+A protected inventory witness is a logical identifier, not a physical UUID.
 """
 import errno
 import json
@@ -65,7 +64,10 @@ def private(path):
 class LocationStore:
     """One local assembly per peer. The only durable archive is the remote readback."""
     private_staging=True
-    def __init__(self,root,peer,instance,volume,budget,reserve,quota):
+    def __init__(self,root,peer,instance,volume,budget,reserve,quota,*,calendar_timezone='UTC',profile=2):
+        from .policy import zone
+        self.calendar_zone=zone(calendar_timezone)
+        self.profile=profile
         if not _NAME.fullmatch(peer):
             raise ValueError('Invalid peer')
         self.root=private(private(Path(root)/'locations')/peer)
@@ -77,11 +79,19 @@ class LocationStore:
             self.data=json.loads(read_regular(self.catalog,2**20))
         except FileNotFoundError:
             self.data=dict(pending=None,ready=[],attempted=False)
-        if (set(self.data)!={'pending','ready','attempted'} or type(self.data['ready']) is not list
+        self.data.setdefault('released',[])
+        self.data.setdefault('retiring',None)
+        if (set(self.data)!={'pending','ready','attempted','released','retiring'} or type(self.data['ready']) is not list
                 or type(self.data['attempted']) is not bool):
             raise ValueError('Invalid catalog')
         for record in self.data['ready']:
             self._validate(record)
+        slugs=[r['slug'] for r in self.data['ready']]
+        released=self.data['released']
+        if (len(set(slugs))!=len(slugs) or type(released) is not list
+                or len(set(released))!=len(released) or not set(released)<=set(slugs)
+                or self.data['retiring'] is not None and self.data['retiring'] not in released):
+            raise ValueError('Inconsistent retention journal')
         if self.data['pending'] is not None:
             r=self.data['pending']
             self._validate(r)
@@ -94,7 +104,10 @@ class LocationStore:
 
     def _save(self,**changes):
         data=dict(self.data,**changes)
-        raw=json.dumps(data,sort_keys=True).encode()
+        disk=dict(data)
+        if not disk['released'] and disk['retiring'] is None:
+            del disk['released'],disk['retiring']
+        raw=json.dumps(disk,sort_keys=True).encode()
         if len(raw)>2**20:raise OSError(errno.ENOSPC,'Receipt capacity reached')
         atomic_file(self.root,self.catalog.name,raw)
         self.data=data
@@ -186,4 +199,68 @@ class LocationStore:
             self.volume.reserved.pop(self.peer,None)
 
     def receipts(self):return list(self.data['ready'])
-    pinned_records=receipts
+    def pinned_records(self):
+        return [r for r in self.receipts() if r['slug'] not in self.data['released']]
+
+    def _protected(self):
+        from .storage import _calendar
+        groups={}
+        for r in self.receipts():
+            groups.setdefault((r['type'],tuple(r['components'])),[]).append(r)
+        keep={r['slug'] for r in self.pinned_records()}
+        for group in groups.values():
+            keep.update(_calendar(group,self.calendar_zone,self.profile).values())
+        return keep
+
+    def release(self,slug,digest,*,authorization):
+        from datetime import datetime
+        with self.volume.lock:
+            if self.data['pending'] is not None:
+                raise ValueError('Transfer incomplete')
+            matches=[r for r in self.receipts() if r['slug']==slug]
+            # RELEASE may be replayed after its signed response was lost.
+            # The worker requires an exact match to the durable FINAL intent.
+            if not matches:return
+            if matches[0]['sha256']!=digest:raise ValueError('Release mismatch')
+            if slug in self.data['released']:return
+            pins=sorted(self.pinned_records(),key=lambda r:datetime.fromisoformat(r['date']))
+            if (self.data['retiring'] or len(pins)<=self.profile or pins[0]!=matches[0]
+                    or datetime.fromisoformat(pins[0]['date'])>=datetime.fromisoformat(pins[1]['date'])):
+                raise ValueError('Missing newer survivors')
+            self.pin_identities(self.receipts())
+            with authorization():
+                self._save(released=self.data['released']+[slug])
+
+    def _finish_retirement(self,slug,authorization):
+        rows=self.volume.check()
+        if any(row['slug']==slug for row in rows):
+            raise ValueError('Delete outcome unknown. Inspect the archive before retrying')
+        left=[r for r in self.receipts() if r['slug']!=slug]
+        if len(left)<self.profile or not all(self._find(rows,r) for r in left):
+            raise ValueError('Missing survivor')
+        with authorization():
+            self._save(ready=left,retiring=None,released=[s for s in self.data['released'] if s!=slug])
+
+    def prune(self,enabled,*,authorization):
+        if enabled is not True:return
+        with self.volume.lock:
+            if self.data['pending'] is not None or len(self.pinned_records())<self.profile:
+                raise ValueError('Missing survivor or active transfer')
+            if self.data['retiring']:
+                self._finish_retirement(self.data['retiring'],authorization)
+            self.preflight(0)
+            targets=[r for r in self.receipts() if r['slug'] not in self._protected()]
+            if not targets:return
+            # Re-read even calendar survivors before deleting any released bytes.
+            self.verify(self.receipts())
+            for r in targets:
+                slug=r['slug']
+                rows=self.volume.check()
+                if (slug in self._protected() or slug not in self.data['released']
+                        or not all(self._find(rows,item) for item in self.receipts())
+                        or locations(self.volume.api,[x for x in rows if x['slug']!=slug]).get(self.volume.name)!=self.volume.witness):
+                    raise ValueError('Retention proof changed')
+                with authorization():
+                    self._save(retiring=slug)
+                self.volume.api.delete_archive(self.volume.name,r,authorization)
+                self._finish_retirement(slug,authorization)
